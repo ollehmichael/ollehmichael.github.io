@@ -1,5 +1,5 @@
 ---
-mode: agent
+agent: agent
 ---
 
 1. Collect user requirements on what to investigate

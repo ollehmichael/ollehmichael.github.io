@@ -1,4 +1,5 @@
 import AircraftComponentManagementHome from '@/public/projects/aircraft-component-management-home.png';
+import CyclopsDashboardAd from '@/public/projects/cyclops-dashboard.png';
 import DigitalSignageCMS from '@/public/projects/digital-signage-cms.png';
 import DigitalSignageExitboardMultiple from '@/public/projects/digital-signage-exitboard-multiple.png';
 import DigitalSignageExitboardSingle from '@/public/projects/digital-signage-exitboard-single.png';
@@ -89,8 +90,7 @@ export const WorkProjects: Project[] = [
   {
     id: 'supply-chain-management',
     title: 'Supply Chain Management Mobile App',
-    description:
-      'Revamped mobile app for a luxury travel retail brand, empowering users to track inbound/outbound shipments and streamline labelling with enhanced operational efficiency',
+    description: '',
     fullDescription: [
       'This was an interesting opportunity to test the impact I can have on a team that is facing tight deadlines and high expectations from stakeholders.',
       'There were {2 weeks left until the deadline of the project|font-semibold text-destructive}, and due to the frequent changes in the requirements and delays in management decisions, the team was {significantly behind schedule|font-semibold text-destructive}. I was brought in to help the team catch up and deliver the project on time.',
@@ -488,17 +488,29 @@ export const WorkProjects: Project[] = [
   {
     id: 'emsd-energy-management',
     title: 'EMSD Energy Management System',
-    description:
-      'An energy management system for monitoring and optimizing building energy consumption and efficiency',
-    fullDescription: [],
+    description: '',
+    fullDescription: [
+      'This was my very-first full-stack project I have ever done. To be completely honest, like anyone is at the start of their career, I was not skilled or knowledgeable enough to deliver this project at all. BUT! This is why I always emphasize on the importance of having a {supportive and trusting team|font-semibold text-success}. They knew the fastest way for me to grow was to just deal with a decently-sized and complex project head-on, and I am extremely grateful for that.',
+      'With the help of my teammates, I was able to successfully deliver this project on time and with high quality. This project taught me a lot about full-stack development, project management, and teamwork. It was a challenging but rewarding experience that I will never forget.',
+      'It is not an exaggeration at all to say that having been through this project, along with all the unforgettable lessons and advice I receievd, has shaped me into the developer I am today.',
+    ],
+    lessons: [
+      '# {Takeaway #1:|text-xl font-semibold} 🚀 Embrace the learning curve!',
+      'Starting out as a junior developer can be intimidating, especially when faced with a complex full-stack project. But I learned that embracing the learning curve and being open to new challenges is crucial for growth. With the support of my team, I was able to navigate through unfamiliar territory and come out stronger on the other side.',
+      '# {Takeaway #2:|text-xl font-semibold} 🙌 Best Practices are Best Practices for a reason!',
+      'During the development process, I quickly realized the importance of following best practices in coding, testing, and documentation. These practices not only improved the quality of the code but also made it easier for the team to collaborate and maintain the project in the long run.',
+      'This experience was definitely one of those first projects that ended up accumulating a mountain of technical debts, and I learned the hard way that cutting corners in the short term can lead to more work and headaches down the line.',
+    ],
+    achievements: [
+      '✅ First full-stack project delivered successfully',
+      '✅ Gained valuable experience in full-stack development',
+    ],
     images: [],
-    date: '',
+    date: 'Aug 2020',
     domains: [DOMAINS.DATA, DOMAINS.WEB, DOMAINS.BACKEND],
     technologies: [TECHNOLOGIES.REACT_JS, TECHNOLOGIES.NODE_JS],
     githubUrl: '',
     liveUrl: '',
-    lessons: [],
-    achievements: [],
     careerExperience: 'Junior Software Developer @Dayta AI Limited',
   },
   {
@@ -506,9 +518,24 @@ export const WorkProjects: Project[] = [
     title: 'Cyclops Dashboard',
     description:
       'An advanced monitoring and analytics dashboard providing real-time insights and system health metrics',
-    fullDescription: [],
-    images: [],
-    date: '',
+    fullDescription: [
+      'At the start of my career, I was given the opportunity to learn all of my technical foundations by assisting on two tasks:',
+      '- Refactoring microservices into smaller and more manageable pieces, to improve maintainability and scalability',
+      '- Bringing test coverage to over 90%, to ensure code quality and reliability',
+      'Through these tasks, I learned the importance of writing clean and maintainable code, as well as the value of testing in software development. These experiences laid the foundation for my future growth as a developer, and I am grateful for the opportunity to have worked on such impactful projects early in my career.',
+    ],
+    lessons: [
+      '# {Takeaway #1:|text-xl font-semibold} 🧹 Robert Martin is the man',
+      'Jung-Hong Kim (CTO at Dayta AI Limited back then) and Yanks Yoon (Head of Engineering at Dayta AI Limited back then) always emphasized the importance of writing clean and maintainable code.',
+      'One day on the way to work, they introduced this book to me - Clean Code by Robert C. Martin - by calling the {Bible of Software Engineering|text-semibold text-success}.',
+      'Since then, I have been following the principles and best practices outlined in this book, and it has greatly improved my coding skills and overall approach to software development.',
+    ],
+    achievements: [
+      '✅ Improved code maintainability and scalability through microservice refactoring',
+      '✅ Enhanced code quality and reliability with over 90% test coverage',
+    ],
+    images: [CyclopsDashboardAd],
+    date: 'Dec 2020',
     domains: [DOMAINS.WEB, DOMAINS.DATA],
     technologies: [
       TECHNOLOGIES.REACT_JS,
@@ -517,8 +544,6 @@ export const WorkProjects: Project[] = [
     ],
     githubUrl: '',
     liveUrl: '',
-    lessons: [],
-    achievements: [],
     careerExperience: 'Junior Software Developer @Dayta AI Limited',
   },
 ];

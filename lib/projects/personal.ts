@@ -1,3 +1,6 @@
+import MyPortfolioV1AboutMe from '@/public/projects/my-portfolio-v1-about-me.png';
+import MyPortfolioV1Home from '@/public/projects/my-portfolio-v1-home.png';
+import MyPortfolioV1Projects from '@/public/projects/my-portfolio-v1-projects.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -163,58 +166,80 @@ export const PersonalProjects: Project[] = [
     title: 'Fairy Tales Retold',
     description:
       'A series of comic books teaching fundamental programming concepts to children ages 5-12 through reimagined fairy tales',
-    fullDescription: [],
+    fullDescription: [
+      'This was by far one of the most interesting, challenging, and inspiring projects I have worked on.',
+      'Basically, I was tutoring some friends for their university classes (although I was not a Computer Science major myself), and I realized that they were struggling to grasp the most fundamental concepts in programming.',
+      'After some thinking, I noticed that I see programming as just another {language|font-semibold} to express what it is that you want exactly, but the person you are talking to happens to be a computer, who is extremely logical and literal-minded.',
+      'My hypothesis therefore was that if these guys could break that mental barrier of seeing programming as some super complex cryptographic set of symbols, and if they were able to approach it as easy as learning Korean for example, they would be able to understand the concepts much more easily.',
+      'So I thought, {what if I could teach programming concepts the same way that we teach children the fundamental concepts of software engineering, by altering simple stories that they are already familiar with?|font-semibold }',
+      'Thus, I created a series of comic books that reimagined classic fairy tales, such as Little Red Riding Hood and The Three Little Pigs, to incorporate programming concepts like computational thinking, sequences, variables, loops, conditionals, and so on.',
+    ],
+    lessons: [
+      '# {Takeaway #1:|text-xl font-semibold} 🥲 Always. Read. The contract. Before. You. Sign.',
+      'When I first proposed this idea to a few publishers, they were very interested and wanted to collaborate with me. However, as we started discussing the terms, I realized that they were trying to take advantage of my work by offering me very low royalties and demanding full rights to the content.',
+      "Long story short, I no longer have the rights to the content that I was working so hard on, all because I didn't read the contract carefully enough.",
+      'But to be completely honest with everyone who is reading this, I would be more than happy to revisit this project again in the future, as I truly believe in its mission and potential impact.',
+      'So if you are a publisher or an individual who is interested in collaborating with me on this project, please do not hesitate to reach out!',
+    ],
+    achievements: [],
     images: [],
     date: '',
     domains: [DOMAINS.OTHERS],
     technologies: [],
     githubUrl: '',
     liveUrl: '',
-    lessons: [],
-    achievements: [],
     careerExperience: 'Author (Almost) @Fairy Tales Retold (Self-Employed)',
   },
   {
     id: 'portfolio-website-v2',
     title: 'My Own Portfolio Website - Version 2.0',
     description:
-      'A personal portfolio website showcasing who I am as a person, and as a software engineer',
-    fullDescription: [''],
+      'The second iteration of my personal portfolio website, showcasing my projects and skills.',
+    fullDescription: [
+      'This is the latest version of my portfolio website, which you are currently viewing. It was designed and developed entirely by AI, using from everything I have learned so far about AI-enhanced development.',
+      'Obviously this does not mean that I just let AI do all the work for me - I was ',
+    ],
+    lessons: [],
+    achievements: [
+      '✅ Designed and developed entirely by AI',
+      '✅ Finished refactoring from v1.0 to v2.0 in 20 hours',
+    ],
     images: [],
-    date: '',
+    date: 'Oct 2025',
     domains: [DOMAINS.WEB],
     technologies: [
       TECHNOLOGIES.REACT_JS,
       TECHNOLOGIES.TYPESCRIPT_WEB,
       TECHNOLOGIES.NEXT_JS,
+      TECHNOLOGIES.GITHUB_ACTIONS,
+      TECHNOLOGIES.GITHUB_COPILOT,
     ],
-    githubUrl: '',
+    githubUrl: 'https://github.com/ollehmichael/ollehmichael.github.io',
     liveUrl: 'https://ollehmichael.github.io',
-    lessons: [],
-    achievements: [
-      'Designed and developed entirely by AI, using Gen-e2 Delivery Model',
-      'Finished refactoring from v1.0 to v2.0 in 20 hours',
-    ],
     careerExperience: 'My Project',
   },
   {
     id: 'portfolio-website-v1',
     title: 'My Own Portfolio Website - Version 1.0',
     description:
-      'A personal portfolio website showcasing who I am as a person, and as a software engineer',
-    fullDescription: [''],
-    images: [],
-    date: '',
+      'The first iteration of my personal portfolio website, showcasing my projects and skills.',
+    fullDescription: [
+      'At this point, I had already started doing some freelance work and saw the need for a portfolio website.',
+      'Nothing impressive, but I just wanted to get something up quickly to showcase my skills and projects, especially the ones that I did not have the space to highlight on my resume.',
+    ],
+    lessons: [],
+    achievements: [],
+    images: [MyPortfolioV1Home, MyPortfolioV1AboutMe, MyPortfolioV1Projects],
+    date: 'Apr 2021',
     domains: [DOMAINS.WEB],
     technologies: [
       TECHNOLOGIES.REACT_JS,
       TECHNOLOGIES.TYPESCRIPT_WEB,
       TECHNOLOGIES.NEXT_JS,
+      TECHNOLOGIES.GITHUB_ACTIONS,
     ],
     githubUrl: '',
     liveUrl: '',
-    lessons: [],
-    achievements: ['Developed the whole website in 2 full days'],
     careerExperience: 'My Project',
   },
 ];

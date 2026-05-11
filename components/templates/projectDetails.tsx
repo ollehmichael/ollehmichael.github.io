@@ -212,13 +212,15 @@ export default async function ProjectDetailsView({
           </div>
 
           {/* Tech Stack */}
-          <div className="space-y-1">
-            <h2 className="flex items-center gap-2 text-xl font-bold">
-              <span>🛠️</span>
-              <span>Tech Stack</span>
-            </h2>
-            <TechStackDiagram technologies={project.technologies} />
-          </div>
+          {project.technologies.length > 0 && (
+            <div className="space-y-1">
+              <h2 className="flex items-center gap-2 text-xl font-bold">
+                <span>🛠️</span>
+                <span>Tech Stack</span>
+              </h2>
+              <TechStackDiagram technologies={project.technologies} />
+            </div>
+          )}
         </div>
       </div>
     </div>
