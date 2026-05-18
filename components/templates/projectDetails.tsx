@@ -153,7 +153,7 @@ export default async function ProjectDetailsView({
         {/* Project Details */}
         <div className="animate-fade-in-delay-2 space-y-8">
           {/* Category Badges and Links */}
-          {project.githubUrl && project.liveUrl && (
+          {(project.githubUrl || project.liveUrl) && (
             <div className="flex flex-wrap items-center gap-3">
               {/* {project.domains.map((domain) => (
               <Badge key={domain} variant="secondary" className="text-sm">

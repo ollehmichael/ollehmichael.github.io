@@ -19,7 +19,7 @@ export default function HomeView() {
                 <span className="text-foreground font-medium">developer</span>,
                 a{' '}
                 <span className="text-foreground font-medium">
-                  jazz musician
+                  progressive overloader
                 </span>
                 , a{' '}
                 <span className="text-foreground font-medium">gym addict</span>,
@@ -36,8 +36,15 @@ export default function HomeView() {
 
               <p>
                 I'm a truly passionate software engineer experienced in{' '}
-                <span>Frontend</span>, Mobile Dev, Backend, Data Transformation,
-                DevSecOps, Blockchain, and Agile Methodologies. My work ethic
+                <span>Frontend</span>, Mobile Dev, Backend, AI-first Delivery,
+                and Gen-E2 Methodology. I leverage AI across the entire product
+                lifecycle — from discovery to deployment — not just the SDLC.
+                The result is{' '}
+                <span className="text-foreground font-medium">
+                  2–10x delivery velocity
+                </span>{' '}
+                in a way that's structured, repeatable, and built for enterprise
+                scale. My work ethic
                 revolves around upholding{' '}
                 <span className="text-foreground font-medium">
                   best practices
@@ -60,14 +67,26 @@ export default function HomeView() {
 
             <div className="text-muted-foreground space-y-6 text-base leading-relaxed md:text-lg">
               <p>
-                I thrive on delivering exceptional products that stand out for
-                their quality and innovation, all while fostering a
-                collaborative and enjoyable team environment.
+                I thrive on delivering software built the right way — grounded
+                in{' '}
+                <span className="text-foreground font-medium">
+                  clean code principles
+                </span>
+                ,{' '}
+                <span className="text-foreground font-medium">security</span>,
+                and{' '}
+                <span className="text-foreground font-medium">performance</span>{' '}
+                — all while fostering a collaborative and enjoyable team
+                environment where everyone raises each other's bar.
               </p>
               <p>
                 Through a blend of expertise and a passion for excellence, I
                 strive to make every project a success story, combining
                 technical prowess with a positive team dynamic.
+              </p>
+              <p>
+                I'm always looking for the next level — in the work, in the
+                team, and in myself.
               </p>
             </div>
 

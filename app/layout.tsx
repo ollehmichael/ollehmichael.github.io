@@ -16,7 +16,7 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: "Michael Han's Portfolio",
-  description: 'Software Engineer, Jazz Musician, and Creative Professional',
+  description: 'Software Engineer & IT Consultant based in Hong Kong. Building AI-first products with Gen-E2 methodology, full-stack web and mobile systems.',
   generator: 'v0.app',
 };
 

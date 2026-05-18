@@ -172,6 +172,8 @@ export const TECHNOLOGIES = {
   GITHUB_ACTIONS: 'GitHub Actions',
   SANITY: 'Sanity',
   STRIPE: 'Stripe',
+  SHOPIFY_STOREFRONT_API: 'Shopify Storefront API',
+  SHIPPO: 'Shippo',
 
   // Project Management
   AGILE_METHODOLOGY: 'Agile Methodology',
@@ -188,6 +190,22 @@ export const TECHNOLOGIES = {
 
   // AI_ML
   AI_ML: 'AI/ML',
+
+  // Java
+  JAVA_SPRING_BOOT: 'Java / Spring Boot',
+  RABBITMQ: 'RabbitMQ',
+
+  // Swift
+  SWIFT: 'Swift',
+
+  // Tools
+  PPTXGENJS: 'pptxgenjs',
+  CLAUDE_CODE: 'Claude Code',
+  MCP: 'MCP',
+
+  // Blockchain (additional)
+  LAYERZERO: 'LayerZero Protocol',
+  ETHERS_JS: 'Ethers.js',
 } as const;
 
 export type Technology = (typeof TECHNOLOGIES)[keyof typeof TECHNOLOGIES];
@@ -344,6 +362,16 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'Hyperledger Fabric',
         imagePath: HyperLedgerFabricLogo,
       },
+      {
+        key: TECHNOLOGIES.LAYERZERO,
+        name: 'LayerZero Protocol',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.ETHERS_JS,
+        name: 'Ethers.js',
+        imagePath: null,
+      },
     ],
   },
   {
@@ -409,6 +437,16 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'Stripe',
         imagePath: StripeLogo,
       },
+      {
+        key: TECHNOLOGIES.SHOPIFY_STOREFRONT_API,
+        name: 'Shopify',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.SHIPPO,
+        name: 'Shippo',
+        imagePath: null,
+      },
     ],
   },
   {
@@ -465,6 +503,36 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'Power Automate',
         imagePath: PowerAutomateLogo,
       },
+      {
+        key: TECHNOLOGIES.JAVA_SPRING_BOOT,
+        name: 'Java / Spring Boot',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.RABBITMQ,
+        name: 'RabbitMQ',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.SWIFT,
+        name: 'Swift',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.PPTXGENJS,
+        name: 'pptxgenjs',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.CLAUDE_CODE,
+        name: 'Claude Code',
+        imagePath: null,
+      },
+      {
+        key: TECHNOLOGIES.MCP,
+        name: 'MCP',
+        imagePath: null,
+      },
     ],
   },
 ];
@@ -491,6 +559,7 @@ export const TECHNOLOGY_GROUP_MAP: TechnologyGroupMap = {
     TECHNOLOGIES.TARO_JS,
     TECHNOLOGIES.MATERIAL_UI,
     TECHNOLOGIES.RADIX_UI,
+    TECHNOLOGIES.PPTXGENJS,
   ],
   TypeScript: [
     TECHNOLOGIES.TYPESCRIPT_WEB,
@@ -517,7 +586,12 @@ export const TECHNOLOGY_GROUP_MAP: TechnologyGroupMap = {
   Azure: [TECHNOLOGIES.AZURE_CLOUD, TECHNOLOGIES.AZURE_DEVOPS],
   Docker: [TECHNOLOGIES.DOCKER],
   Alibaba: [TECHNOLOGIES.ALIBABA_CLOUD, TECHNOLOGIES.ALIBABA_ACK],
-  Blockchain: [TECHNOLOGIES.HYPERLEDGER_FABRIC, TECHNOLOGIES.IPFS],
+  Blockchain: [
+    TECHNOLOGIES.HYPERLEDGER_FABRIC,
+    TECHNOLOGIES.IPFS,
+    TECHNOLOGIES.LAYERZERO,
+    TECHNOLOGIES.ETHERS_JS,
+  ],
   Testing: [
     TECHNOLOGIES.PLAYWRIGHT_WEB,
     TECHNOLOGIES.APPIUM,
@@ -545,6 +619,8 @@ export const TECHNOLOGY_GROUP_MAP: TechnologyGroupMap = {
     TECHNOLOGIES.GITHUB_COPILOT,
     TECHNOLOGIES.CURSOR,
     TECHNOLOGIES.M365_COPILOT,
+    TECHNOLOGIES.CLAUDE_CODE,
+    TECHNOLOGIES.MCP,
   ],
   WeChat: [
     TECHNOLOGIES.WEIXIN_DEVTOOLS,
@@ -553,6 +629,13 @@ export const TECHNOLOGY_GROUP_MAP: TechnologyGroupMap = {
   ],
   // Authentication: [TECHNOLOGIES.GIGYA, TECHNOLOGIES.KAKAO_AUTH, TECHNOLOGIES.APPLE_AUTH],
   ORM: [TECHNOLOGIES.PRISMA],
+  'E-Commerce': [
+    TECHNOLOGIES.SHOPIFY_STOREFRONT_API,
+    TECHNOLOGIES.SHIPPO,
+    TECHNOLOGIES.STRIPE,
+  ],
+  Java: [TECHNOLOGIES.JAVA_SPRING_BOOT, TECHNOLOGIES.RABBITMQ],
+  Swift: [TECHNOLOGIES.SWIFT],
 };
 
 export const PROJECT_TECHNOLOGIES = Object.keys(
