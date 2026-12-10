@@ -1,0 +1,199 @@
+/* The parts of a case-study diagram that utilities cannot draw: arrows, the fan and join brackets, the group's
+   dashed boundary, and the top-to-bottom layout the figure switches to (.v) when a row does not fit. These rules
+   are unlayered, so they win over the Tailwind utilities on the same elements. */
+
+.row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.nd,
+.ni {
+  position: relative;
+}
+
+.ar {
+  flex: 1 1 0;
+  min-width: 22px;
+  max-width: 120px;
+  height: 1px;
+  margin: 0 3px;
+  position: relative;
+  background: var(--color-faint);
+}
+
+.lb {
+  min-width: 54px;
+}
+
+.ar::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -3.5px;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--color-faint);
+  border-right: 0;
+}
+
+.ar i {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.fan,
+.join {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.fan {
+  padding-left: 12px;
+}
+
+.join {
+  padding-right: 12px;
+}
+
+.fan::before,
+.join::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  border-left: 1px solid var(--color-faint);
+}
+
+.fan::before {
+  left: 0;
+}
+
+.join::before {
+  right: 0;
+}
+
+.fan .nd,
+.join .nd {
+  flex: none;
+  width: 138px;
+  max-width: none;
+  flex-direction: row;
+  text-align: left;
+  padding: 7px 8px;
+  gap: 8px;
+}
+
+.fan .nd .ni,
+.join .nd .ni {
+  width: 28px;
+  height: 28px;
+}
+
+.fan .nd::before,
+.join .nd::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: var(--color-faint);
+}
+
+.fan .nd::before {
+  left: -13px;
+}
+
+.join .nd::before {
+  right: -13px;
+}
+
+.gbox {
+  flex: 0 0 auto;
+  position: relative;
+  padding: 30px 10px 10px;
+  border: 1px dashed var(--color-faint);
+  border-radius: 12px;
+}
+
+.hl {
+  border-color: var(--color-accent);
+}
+
+/* Top to bottom. */
+
+.v .row {
+  flex-direction: column;
+  align-items: center;
+}
+
+.v .nd,
+.v .fan .nd,
+.v .join .nd {
+  width: min(100%, 264px);
+  max-width: none;
+  flex-direction: row;
+  text-align: left;
+  padding: 8px 10px;
+  gap: 10px;
+}
+
+.v .ar {
+  flex: 0 0 30px;
+  width: 1px;
+  height: 30px;
+  min-width: 0;
+  max-width: none;
+  margin: 3px 0;
+}
+
+.v .ar::after {
+  right: auto;
+  left: -3.5px;
+  top: auto;
+  bottom: -1px;
+  border: 4px solid transparent;
+  border-top: 6px solid var(--color-faint);
+  border-bottom: 0;
+}
+
+.v .ar i {
+  left: 10px;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.v .fan,
+.v .join {
+  padding: 0;
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.v .fan .nd,
+.v .join .nd {
+  width: 164px;
+}
+
+.v .fan::before,
+.v .join::before,
+.v .fan .nd::before,
+.v .join .nd::before {
+  display: none;
+}
+
+.v .gbox {
+  width: 100%;
+}

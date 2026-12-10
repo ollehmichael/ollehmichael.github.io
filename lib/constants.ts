@@ -8,12 +8,14 @@ import AWSCloudLogo from '@/public/techstack/aws.png';
 import AzureCloudLogo from '@/public/techstack/azure_cloud.png';
 import AzureDevOpsLogo from '@/public/techstack/azure_devops.png';
 import BlocLogo from '@/public/techstack/bloc.png';
+import ClaudeLogo from '@/public/techstack/claude.svg';
 import CursorLogo from '@/public/techstack/cursor.png';
 import DartLogo from '@/public/techstack/dart.png';
 import DatadogLogo from '@/public/techstack/datadog.png';
 import DockerLogo from '@/public/techstack/docker.png';
 import DynatraceLogo from '@/public/techstack/dynatrace.png';
 import EthereumLogo from '@/public/techstack/ethereum.png';
+import EthersLogo from '@/public/techstack/ethers.svg';
 import ExpressJSLogo from '@/public/techstack/expressjs.png';
 import FigmaLogo from '@/public/techstack/figma.png';
 import FlutterLogo from '@/public/techstack/flutter.png';
@@ -46,15 +48,19 @@ import PowerAutomateLogo from '@/public/techstack/power_automate.png';
 import PowerBILogo from '@/public/techstack/power_bi.png';
 import PrismaLogo from '@/public/techstack/prisma.png';
 import PythonLogo from '@/public/techstack/python.png';
+import RabbitMQLogo from '@/public/techstack/rabbitmq.svg';
 import RadixUILogo from '@/public/techstack/radix_ui.png';
 import ReactLogo from '@/public/techstack/reactjs.png';
 import ReduxLogo from '@/public/techstack/redux.png';
 import SalesforceMarketingCloudLogo from '@/public/techstack/salesforce.png';
 import SanityLogo from '@/public/techstack/sanity.png';
+import ShopifyLogo from '@/public/techstack/shopify.svg';
 import SnowflakeLogo from '@/public/techstack/snowflake.png';
 import SolidityLogo from '@/public/techstack/solidity.png';
+import SpringBootLogo from '@/public/techstack/springboot.svg';
 import StrapiCMSLogo from '@/public/techstack/strapi.png';
 import StripeLogo from '@/public/techstack/stripe.png';
+import SwiftLogo from '@/public/techstack/swift.svg';
 import SWRLogo from '@/public/techstack/swr.png';
 import TaroJSLogo from '@/public/techstack/tarojs.png';
 import TypeScriptLogo from '@/public/techstack/typescript.png';
@@ -83,23 +89,6 @@ export const DOMAINS = {
 } as const;
 
 export type Domain = (typeof DOMAINS)[keyof typeof DOMAINS];
-
-export const PROJECT_DOMAINS = [
-  DOMAINS.WEB,
-  DOMAINS.MOBILE,
-  DOMAINS.BACKEND,
-  DOMAINS.CLOUD_INFRA,
-  DOMAINS.DEVSECOPS,
-  DOMAINS.BLOCKCHAIN,
-  DOMAINS.DATA,
-  DOMAINS.AI_ML,
-  DOMAINS.AI_POWERED,
-  DOMAINS.SUSTAINABILITY,
-  DOMAINS.WECHAT,
-  DOMAINS.TALKS_WORKSHOPS,
-  DOMAINS.PROJECT_MANAGEMENT,
-  DOMAINS.OTHERS,
-] as Domain[];
 
 // Technology constants - single source of truth
 export const TECHNOLOGIES = {
@@ -276,6 +265,11 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
       { key: TECHNOLOGIES.JEST_MOBILE, name: 'Jest', imagePath: JestLogo },
       { key: TECHNOLOGIES.SWR, name: 'SWR', imagePath: SWRLogo },
       { key: TECHNOLOGIES.TARO_JS, name: 'Taro', imagePath: TaroJSLogo },
+      {
+        key: TECHNOLOGIES.SWIFT,
+        name: 'Swift',
+        imagePath: SwiftLogo,
+      },
     ],
   },
   {
@@ -311,6 +305,16 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         imagePath: AppleLogo,
       },
       { key: TECHNOLOGIES.PRISMA, name: 'Prisma', imagePath: PrismaLogo },
+      {
+        key: TECHNOLOGIES.JAVA_SPRING_BOOT,
+        name: 'Java / Spring Boot',
+        imagePath: SpringBootLogo,
+      },
+      {
+        key: TECHNOLOGIES.RABBITMQ,
+        name: 'RabbitMQ',
+        imagePath: RabbitMQLogo,
+      },
     ],
   },
   {
@@ -370,7 +374,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
       {
         key: TECHNOLOGIES.ETHERS_JS,
         name: 'Ethers.js',
-        imagePath: null,
+        imagePath: EthersLogo,
       },
     ],
   },
@@ -440,7 +444,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
       {
         key: TECHNOLOGIES.SHOPIFY_STOREFRONT_API,
         name: 'Shopify',
-        imagePath: null,
+        imagePath: ShopifyLogo,
       },
       {
         key: TECHNOLOGIES.SHIPPO,
@@ -504,21 +508,6 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         imagePath: PowerAutomateLogo,
       },
       {
-        key: TECHNOLOGIES.JAVA_SPRING_BOOT,
-        name: 'Java / Spring Boot',
-        imagePath: null,
-      },
-      {
-        key: TECHNOLOGIES.RABBITMQ,
-        name: 'RabbitMQ',
-        imagePath: null,
-      },
-      {
-        key: TECHNOLOGIES.SWIFT,
-        name: 'Swift',
-        imagePath: null,
-      },
-      {
         key: TECHNOLOGIES.PPTXGENJS,
         name: 'pptxgenjs',
         imagePath: null,
@@ -526,7 +515,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
       {
         key: TECHNOLOGIES.CLAUDE_CODE,
         name: 'Claude Code',
-        imagePath: null,
+        imagePath: ClaudeLogo,
       },
       {
         key: TECHNOLOGIES.MCP,
@@ -536,108 +525,3 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
     ],
   },
 ];
-
-export type TechnologyGroupMap = {
-  [key: string]: Technology[];
-};
-
-// Technology groups for filtering - maps display name to actual technology values
-export const TECHNOLOGY_GROUP_MAP: TechnologyGroupMap = {
-  JavaScript: [
-    TECHNOLOGIES.REACT_JS,
-    TECHNOLOGIES.REACT_NATIVE,
-    TECHNOLOGIES.NEXT_JS,
-    TECHNOLOGIES.NODE_JS,
-    TECHNOLOGIES.EXPRESS_JS,
-    TECHNOLOGIES.JAVASCRIPT_WEB,
-    TECHNOLOGIES.NEST_JS,
-    TECHNOLOGIES.REDUX_WEB,
-    TECHNOLOGIES.REDUX_MOBILE,
-    TECHNOLOGIES.JEST_WEB,
-    TECHNOLOGIES.JEST_MOBILE,
-    TECHNOLOGIES.SWR,
-    TECHNOLOGIES.TARO_JS,
-    TECHNOLOGIES.MATERIAL_UI,
-    TECHNOLOGIES.RADIX_UI,
-    TECHNOLOGIES.PPTXGENJS,
-  ],
-  TypeScript: [
-    TECHNOLOGIES.TYPESCRIPT_WEB,
-    TECHNOLOGIES.TYPESCRIPT_BACKEND,
-    TECHNOLOGIES.TYPESCRIPT_MOBILE,
-  ],
-  Python: [TECHNOLOGIES.PYTHON],
-  Database: [
-    TECHNOLOGIES.POSTGRESQL,
-    TECHNOLOGIES.MYSQL,
-    TECHNOLOGIES.SNOWFLAKE,
-    TECHNOLOGIES.MAGENTO,
-    TECHNOLOGIES.STRAPI,
-  ],
-  Solidity: [TECHNOLOGIES.SOLIDITY],
-  Flutter: [
-    TECHNOLOGIES.FLUTTER,
-    TECHNOLOGIES.DART,
-    TECHNOLOGIES.BLOC,
-    TECHNOLOGIES.GETX,
-  ],
-  Golang: [TECHNOLOGIES.GOLANG_BACKEND, TECHNOLOGIES.GOLANG_BLOCKCHAIN],
-  AWS: [TECHNOLOGIES.AWS_CLOUD],
-  Azure: [TECHNOLOGIES.AZURE_CLOUD, TECHNOLOGIES.AZURE_DEVOPS],
-  Docker: [TECHNOLOGIES.DOCKER],
-  Alibaba: [TECHNOLOGIES.ALIBABA_CLOUD, TECHNOLOGIES.ALIBABA_ACK],
-  Blockchain: [
-    TECHNOLOGIES.HYPERLEDGER_FABRIC,
-    TECHNOLOGIES.IPFS,
-    TECHNOLOGIES.LAYERZERO,
-    TECHNOLOGIES.ETHERS_JS,
-  ],
-  Testing: [
-    TECHNOLOGIES.PLAYWRIGHT_WEB,
-    TECHNOLOGIES.APPIUM,
-    TECHNOLOGIES.POSTMAN,
-  ],
-  Analytics: [
-    TECHNOLOGIES.GOOGLE_ANALYTICS,
-    TECHNOLOGIES.GOOGLE_TAG_MANAGER,
-    TECHNOLOGIES.DATADOG,
-    TECHNOLOGIES.DYNATRACE,
-  ],
-  'Low-Code': [
-    TECHNOLOGIES.POWER_BI,
-    TECHNOLOGIES.POWER_AUTOMATE,
-    TECHNOLOGIES.SALESFORCE_MARKETING_CLOUD,
-  ],
-  'Project Management': [
-    TECHNOLOGIES.AGILE_METHODOLOGY,
-    TECHNOLOGIES.SCALED_AGILE_METHODOLOGY,
-    TECHNOLOGIES.GEN_E2_METHODOLOGY,
-    TECHNOLOGIES.JIRA,
-    TECHNOLOGIES.FIGMA,
-  ],
-  'AI Tools': [
-    TECHNOLOGIES.GITHUB_COPILOT,
-    TECHNOLOGIES.CURSOR,
-    TECHNOLOGIES.M365_COPILOT,
-    TECHNOLOGIES.CLAUDE_CODE,
-    TECHNOLOGIES.MCP,
-  ],
-  WeChat: [
-    TECHNOLOGIES.WEIXIN_DEVTOOLS,
-    TECHNOLOGIES.WEIXIN_DEVELOPER_PORTAL,
-    TECHNOLOGIES.TARO_JS,
-  ],
-  // Authentication: [TECHNOLOGIES.GIGYA, TECHNOLOGIES.KAKAO_AUTH, TECHNOLOGIES.APPLE_AUTH],
-  ORM: [TECHNOLOGIES.PRISMA],
-  'E-Commerce': [
-    TECHNOLOGIES.SHOPIFY_STOREFRONT_API,
-    TECHNOLOGIES.SHIPPO,
-    TECHNOLOGIES.STRIPE,
-  ],
-  Java: [TECHNOLOGIES.JAVA_SPRING_BOOT, TECHNOLOGIES.RABBITMQ],
-  Swift: [TECHNOLOGIES.SWIFT],
-};
-
-export const PROJECT_TECHNOLOGIES = Object.keys(
-  TECHNOLOGY_GROUP_MAP
-) as Technology[];

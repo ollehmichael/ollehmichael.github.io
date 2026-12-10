@@ -1,5 +1,5 @@
-import HomeView from '@/components/templates/home';
+import HomeView from '@/components/templates/home/home';
 
-export default function Page() {
+export default function Home() {
   return <HomeView />;
 }

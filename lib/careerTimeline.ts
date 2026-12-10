@@ -33,8 +33,6 @@ export const CareerTimeline: CareerItem[] = [
       'data-visualization-dashboard',
       'aircraft-component-management',
       'gen-e2-methodology',
-      'lnl-wechat-miniprogram',
-      'lnl-gen-e2-methodology',
       'bcorp-certification',
     ],
   },

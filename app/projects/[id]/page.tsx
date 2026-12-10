@@ -1,29 +1,35 @@
-import ProjectDetailsView from '@/components/templates/projectDetails';
-import { Projects } from '@/lib/projects';
+import ProjectDetailsView from '@/components/templates/project-details/project-details';
+import {
+  getProject,
+  projectFacts,
+  shortTitle,
+  visibleProjects,
+} from '@/lib/portfolio';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-// Generate static params for all project pages at build time
-export async function generateStaticParams() {
-  return Projects.map((project) => ({
-    id: project.id,
-  }));
+interface ProjectPageProps {
+  params: Promise<{ id: string }>;
 }
 
-export default async function Page({
+/** Static export: one page per shown project, and nothing else. */
+export const dynamicParams = false;
+
+export function generateStaticParams(): { id: string }[] {
+  return visibleProjects().map((project) => ({ id: project.id }));
+}
+
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const project = Projects.find((proj) => proj.id === id);
+}: ProjectPageProps): Promise<Metadata> {
+  const project = getProject((await params).id);
+  return project
+    ? { title: shortTitle(project), description: projectFacts(project).line }
+    : {};
+}
 
-  if (!project) {
-    notFound();
-  }
-
-  return (
-    <main className="min-h-screen pt-20">
-      <ProjectDetailsView project={project} />
-    </main>
-  );
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const project = getProject((await params).id);
+  if (!project) notFound();
+  return <ProjectDetailsView project={project} />;
 }

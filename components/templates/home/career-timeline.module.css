@@ -1,0 +1,81 @@
+/* The parts of the centre-spine timeline that need pseudo-elements and sibling selectors. */
+
+.tline {
+  position: relative;
+}
+
+.tline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-line);
+}
+
+/* Alternate cards interleave, halving the height. The "Now" row keeps clear of the first card. */
+.tline .ev + .ev {
+  margin-top: -46px;
+}
+
+.tline.compact .ev + .ev {
+  margin-top: -38px;
+}
+
+.tline .end {
+  margin-bottom: 10px;
+}
+
+.tline .end + .ev,
+.tline.compact .end + .ev {
+  margin-top: 0;
+}
+
+/* An overlapping row must not take the clicks meant for the card under its empty side. */
+.tline .ev {
+  pointer-events: none;
+}
+
+.tline details {
+  pointer-events: auto;
+}
+
+/* The line from a card to the spine. */
+.cardLeft::after,
+.cardRight::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 2px;
+  background: var(--color-line);
+}
+
+.cardLeft::after {
+  right: -24px;
+}
+
+.cardRight::after {
+  left: -24px;
+}
+
+/* Narrow screens: spine on the left, every card to its right, no overlap. */
+@media (max-width: 960px) {
+  .tline::before {
+    left: 28px;
+  }
+
+  .tline .ev + .ev,
+  .tline.compact .ev + .ev {
+    margin-top: 0;
+  }
+
+  .cardLeft::after,
+  .cardRight::after {
+    right: auto;
+    left: -16px;
+    width: 14px;
+  }
+}

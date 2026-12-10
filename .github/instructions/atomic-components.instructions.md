@@ -29,12 +29,11 @@ Atoms → Molecules → Organisms → Templates → Pages
 
 **In This Project**:
 
-- Located in `components/atoms/` and `components/ui/` (shadcn/ui)
+- Located in `components/atoms/`
 - Examples:
-  - `filter-chip.tsx` - Interactive filter tags
-  - `logo.tsx` - Brand logo component
-  - `social-icon.tsx` - Social media icons
-  - shadcn/ui components: `badge.tsx`, `button.tsx`, `card.tsx`, `input.tsx`, etc.
+  - `icon.tsx` - Line icons by name (the names live in `lib/icons.ts`, so the data layer can refer to them)
+  - `case-study-badge.tsx` - The "Case study" pill
+  - `tech-logo.tsx` - A technology's logo on a small tile, or a two-letter tile when there is no logo
 
 **Key Principle**: Atoms demonstrate all your base styles at a glance and serve as a helpful reference as you develop and maintain your design system.
 
@@ -65,10 +64,8 @@ A search form molecule = label atom + input atom + button atom
 - Located in `components/molecules/`
 - **Reusability Rule**: Must be used in 2+ pages/contexts to justify molecule status
 - Examples:
-  - `nav-menu.tsx` - Navigation menu combining links and buttons
-  - `project-card.tsx` - Card displaying project info (image + title + badges + description)
-  - `social-links.tsx` - Group of social media icon links
-  - `text-transformer.tsx` - Animated text display component
+  - `rich-text.tsx` - One line of a write-up: plain text, strong and links (results, story, takeaways)
+  - `redirect-notice.tsx` - The stand-in page for a route that moved into the home page (/projects, /career)
 
 **Key Principle**: Creating simple components helps adhere to the Single Responsibility Principle. Burdening a single pattern with too much complexity makes software unwieldy.
 
@@ -97,11 +94,7 @@ A header organism = logo atom + primary navigation molecule + search form molecu
 - Located in `components/organisms/`
 - **Reusability Rule**: Must be used across 2+ pages to justify organism status
 - Examples:
-  - `career-timeline.tsx` - Timeline displaying career progression
-  - `footer.tsx` - Site footer with links and information
-  - `navigation.tsx` - Main site navigation bar
-  - `image-carousel.tsx` - Image slider with controls
-  - `tech-stack-diagram.tsx` - Technology stack visualization
+  - None today. No section is used on two pages, so each lives in its template's folder (see Templates).
 
 **Key Principle**: Building up from molecules to organisms provides designers and developers with an important sense of context. Organisms demonstrate smaller components in action.
 
@@ -125,13 +118,11 @@ A header organism = logo atom + primary navigation molecule + search form molecu
 
 **In This Project**:
 
-- Located in `components/templates/`
-- Each template corresponds to a page type
+- Located in `components/templates/<page>/`: the page template plus the parts only that page uses, side by side with their tests
+- Each template folder corresponds to a page type
 - Examples:
-  - `home.tsx` - Homepage layout structure
-  - `projects.tsx` - Projects listing page layout
-  - `projectDetails.tsx` - Individual project detail page layout
-  - `career.tsx` - Career timeline page layout
+  - `home/home.tsx` - The pinned identity column, then About, the career timeline and the portfolio
+  - `project-details/project-details.tsx` - One project: the facts column on the left, the story on the right
 
 **Key Principle**: Templates focus on the page's underlying content structure rather than the page's final content. This helps create systems that account for dynamic content.
 
@@ -162,9 +153,9 @@ A header organism = logo atom + primary navigation molecule + search form molecu
 - Located in `app/` directory (Next.js App Router)
 - Examples:
   - `app/page.tsx` - Home page (/)
-  - `app/projects/page.tsx` - Projects listing (/projects)
+  - `app/projects/page.tsx` - /projects: redirects to /#portfolio
   - `app/projects/[id]/page.tsx` - Project detail (/projects/[id])
-  - `app/career/page.tsx` - Career page (/career)
+  - `app/career/page.tsx` - /career: redirects to /#career
   - `app/not-found.tsx` - 404 page
 
 **Key Principle**: Pages provide a place to test the design system with real content and articulate variations. Creating pages that account for variations helps create more resilient design systems.
@@ -225,56 +216,69 @@ From Mark Boulton:
 
 ```
 components/
-  atoms/              # Basic UI elements (shadcn/ui + custom)
-    filter-chip.tsx
-    logo.tsx
-    social-icon.tsx
+  atoms/                    # Basic UI elements, used across pages
+    case-study-badge.tsx
+    icon.tsx
+    tech-logo.tsx
 
-  molecules/          # Simple combinations (2+ pages)
-    nav-menu.tsx
-    project-card.tsx
-    social-links.tsx
-    text-transformer.tsx
+  molecules/                # Small combinations used in 2+ contexts
+    redirect-notice.tsx
+    rich-text.tsx
 
-  organisms/          # Complex sections (2+ pages)
-    career-timeline.tsx
-    footer.tsx
-    navigation.tsx
-    image-carousel.tsx
-    tech-stack-diagram.tsx
+  templates/                # One folder per page type
+    home/                   # The home page and the parts only it uses
+      home.tsx
+      identity-column.tsx
+      section-nav.tsx       # 'use client'
+      about.tsx
+      career-timeline.tsx   # builds both lists (server)
+      career-timeline-view.tsx  # 'use client'
+      career-timeline.module.css
+      career-card.tsx
+      portfolio-list.tsx
+      portfolio-filter.tsx  # 'use client'
+      project-row.tsx
+    project-details/        # A project page and the parts only it uses
+      project-details.tsx
+      facts-column.tsx
+      sticky-column.tsx     # 'use client'
+      figure-stack.tsx
+      tech-stack.tsx
+      story.tsx
+      lessons.tsx
+      gallery.tsx           # 'use client'
+      pager.tsx
+      diagram.tsx           # 'use client'
+      diagram.module.css
+      diagram-node.tsx
 
-  templates/          # Page-level layouts
-    home.tsx
-    projects.tsx
-    projectDetails.tsx
-    career.tsx
-
-  ui/                 # shadcn/ui components
-    badge.tsx
-    button.tsx
-    card.tsx
-    input.tsx
-    # ... etc
-
-app/                  # Next.js App Router pages
-  page.tsx            # Home page (/)
-  layout.tsx          # Root layout
-  not-found.tsx       # 404 page
-
+app/                        # Next.js App Router routes
+  layout.tsx                # Root layout: Paper theme, fonts, title template
+  globals.css               # Tailwind v4 and the Paper tokens
+  page.tsx                  # Home (/)
+  not-found.tsx             # 404
   projects/
-    page.tsx          # Projects page (/projects)
-    [id]/
-      page.tsx        # Project detail (/projects/[id])
-
+    page.tsx                # /projects: redirects to /#portfolio
+    [id]/page.tsx           # /projects/[id]: one static page per shown project
   career/
-    page.tsx          # Career page (/career)
+    page.tsx                # /career: redirects to /#career
 
-lib/                  # Data, utilities, constants
-  projects.ts         # Project data and types
-  careerTimeline.ts   # Career data
-  constants.ts        # App constants
-  utils.ts            # Utility functions (cn, etc.)
+lib/                        # Data and pure logic, no React
+  projects/                 # Project data (work.ts, personal.ts) and the Project type
+  careerTimeline.ts         # Career data
+  constants.ts              # Domains, technologies and their logos
+  site.ts                   # Identity copy: name, title, line, bio, socials
+  portfolio.ts              # Which projects show, their order, labels and facts
+  markup.ts                 # The write-up markup, parsed
+  caseStudies.ts            # The three case studies: figures and diagrams
+  techStack.ts              # A project's technologies grouped by area
+  career.ts                 # The career timeline's events
+  icons.ts                  # Icon names
+
+scripts/verify-out.mjs      # Checks the static export before deploy
 ```
+
+Tests live beside the files they cover (`x.test.tsx`); `npm test` enforces 100% coverage across `app/`, `components/` and `lib/`.
 
 ---
 
@@ -284,12 +288,11 @@ When creating a new component, follow this decision tree:
 
 ### Step 1: Is it a basic UI element?
 
-**YES** → Place in `components/atoms/` or use existing shadcn/ui component from `components/ui/`
+**YES** → Use an existing atom from `components/atoms/`, or create one there
 
 **Examples**:
 
-- Button, Input, Badge, Card → Use shadcn/ui from `components/ui/`
-- Custom filter chip, logo, icon → Create in `components/atoms/`
+- An icon, a badge, a logo tile → `components/atoms/`
 
 ---
 
@@ -300,7 +303,7 @@ When creating a new component, follow this decision tree:
 **Used 2+ times across different pages/contexts?**
 
 - YES → Create in `components/molecules/`
-- NO → Keep inline in template or page
+- NO → Keep it in the template's folder (`components/templates/<page>/`)
 
 **Examples**:
 
@@ -316,12 +319,12 @@ When creating a new component, follow this decision tree:
 **Used across 2+ pages?**
 
 - YES → Create in `components/organisms/`
-- NO → Keep in template
+- NO → Keep it in the template's folder
 
 **Examples**:
 
-- **Organism**: Navigation header used on all pages → `components/organisms/navigation.tsx`
-- **Template-specific**: Special banner only on homepage → Keep in `components/templates/home.tsx`
+- **Organism**: a section used on two pages → `components/organisms/<section>.tsx`
+- **Template-specific**: the career timeline, only on the home page → `components/templates/home/career-timeline.tsx`
 
 ---
 
@@ -333,8 +336,8 @@ When creating a new component, follow this decision tree:
 
 **Examples**:
 
-- Homepage layout → `components/templates/home.tsx`
-- Project detail layout → `components/templates/projectDetails.tsx`
+- Homepage layout → `components/templates/home/home.tsx`
+- Project detail layout → `components/templates/project-details/project-details.tsx`
 
 ---
 
@@ -353,15 +356,15 @@ When creating a new component, follow this decision tree:
 
 ## Quick Reference Table
 
-| Component Type       | Reused?        | Location                                         | Example                             |
-| -------------------- | -------------- | ------------------------------------------------ | ----------------------------------- |
-| **Basic UI Element** | N/A            | `components/atoms/` or `components/ui/` (shadcn) | filter-chip, logo, button, badge    |
-| **Atom Combination** | Yes (2+ pages) | `components/molecules/`                          | project-card, nav-menu              |
-| **Atom Combination** | No (1 page)    | Keep in template or inline in page               | Custom form in contact page         |
-| **Complex Section**  | Yes (2+ pages) | `components/organisms/`                          | navigation, footer, carousel        |
-| **Complex Section**  | No (1 page)    | Keep in template                                 | Homepage hero section               |
-| **Page Layout**      | N/A            | `components/templates/`                          | home, projects, projectDetails      |
-| **Route/Page**       | N/A            | `app/[route]/page.tsx`                           | app/page.tsx, app/projects/page.tsx |
+| Component Type       | Reused?        | Location                                 | Example                                  |
+| -------------------- | -------------- | ---------------------------------------- | ---------------------------------------- |
+| **Basic UI Element** | N/A            | `components/atoms/`                      | icon, case-study-badge, tech-logo        |
+| **Atom Combination** | Yes (2+ pages) | `components/molecules/`                  | rich-text, redirect-notice               |
+| **Atom Combination** | No (1 page)    | `components/templates/<page>/`           | project-row, figure-stack                |
+| **Complex Section**  | Yes (2+ pages) | `components/organisms/`                  | none today                               |
+| **Complex Section**  | No (1 page)    | `components/templates/<page>/`           | career-timeline, diagram                 |
+| **Page Layout**      | N/A            | `components/templates/<page>/<page>.tsx` | home, project-details                    |
+| **Route/Page**       | N/A            | `app/[route]/page.tsx`                   | app/page.tsx, app/projects/[id]/page.tsx |
 
 ---
 
@@ -445,7 +448,7 @@ export function SearchBar({ onSearch, filters, onSort, pagination }: Props) {
 ✅ **Good - Composition**:
 
 ```typescript
-// components/organisms/navigation.tsx
+// A section composes its parts rather than passing data through them
 export function Navigation() {
   return (
     <nav>
@@ -483,13 +486,12 @@ export function Navigation() {
 
 ```typescript
 // Define props interface
-export interface ProjectCardProps {
-  index: number;
-  project: Project;
+export interface ProjectRowProps {
+  row: PortfolioRow;
 }
 
 // Use in component
-export function ProjectCard({ index, project }: ProjectCardProps) {
+export default function ProjectRow({ row }: ProjectRowProps) {
   // ...
 }
 ```
@@ -497,7 +499,7 @@ export function ProjectCard({ index, project }: ProjectCardProps) {
 **Export types for reuse**:
 
 ```typescript
-// lib/projects.ts
+// lib/projects/index.ts
 export interface Project {
   id: string;
   title: string;
@@ -519,19 +521,19 @@ import { Project } from '@/lib/projects';
 
 **Atoms**: Describe what it IS
 
-- `filter-chip.tsx`, `logo.tsx`, `social-icon.tsx`
+- `icon.tsx`, `case-study-badge.tsx`, `tech-logo.tsx`
 
 **Molecules**: Describe what it DOES or CONTAINS
 
-- `nav-menu.tsx`, `project-card.tsx`, `social-links.tsx`
+- `rich-text.tsx`, `redirect-notice.tsx`
 
 **Organisms**: Describe the SECTION it represents
 
-- `navigation.tsx`, `footer.tsx`, `career-timeline.tsx`
+- `career-timeline.tsx`, `facts-column.tsx`, `diagram.tsx` (single-use, so in their template folder)
 
 **Templates**: Describe the PAGE TYPE
 
-- `home.tsx`, `projects.tsx`, `projectDetails.tsx`
+- `home/home.tsx`, `project-details/project-details.tsx`
 
 ---
 
@@ -551,7 +553,7 @@ Ask yourself:
 
 Before creating new:
 
-- Can I use an existing shadcn/ui component?
+- Can I use an existing atom?
 - Can I compose existing molecules/organisms?
 - Can I extend an existing component with variants?
 
@@ -579,14 +581,13 @@ Add JSDoc comments:
 
 ```typescript
 /**
- * ProjectCard displays a preview of a project with image, title, and technologies.
+ * One portfolio row on the home page: thumbnail or type icon, title, line, tags, org and year.
  *
- * Used in: Projects page, Home page featured section
+ * Used in: the home page's portfolio list only (so it lives in components/templates/home/).
  *
- * @param index - Card index for stagger animation
- * @param project - Project data object
+ * @param row - The row's data, from portfolioRows() in lib/portfolio.ts
  */
-export function ProjectCard({ index, project }: ProjectCardProps) {
+export default function ProjectRow({ row }: ProjectRowProps) {
   // ...
 }
 ```
@@ -595,60 +596,39 @@ export function ProjectCard({ index, project }: ProjectCardProps) {
 
 ## Common Patterns in This Project
 
-### Pattern 1: Molecule with Variants
+### Pattern 1: Shared Molecule
 
 ```typescript
-// components/molecules/project-card.tsx
-import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
-
-export function ProjectCard({ project, variant = 'default' }: ProjectCardProps) {
-  return (
-    <Card className={cn(
-      "hover:shadow-lg transition-shadow",
-      variant === 'compact' && "h-48",
-      variant === 'default' && "h-96"
-    )}>
-      <CardContent>
-        {/* Combines atoms: Image, Badge, Button */}
-      </CardContent>
-    </Card>
-  );
+// components/molecules/rich-text.tsx: one parsed line, used by results, story and takeaways
+export default function RichText({ content }: RichTextProps) {
+  return <>{content.map((piece, i) => /* text, strong or link */ null)}</>;
 }
 ```
 
-### Pattern 2: Organism Composing Molecules
+### Pattern 2: Server Section Feeding a Client Leaf
 
 ```typescript
-// components/organisms/navigation.tsx
-import { NavMenu } from '@/components/molecules/nav-menu';
-import { Logo } from '@/components/atoms/logo';
-
-export function Navigation() {
-  return (
-    <header className="sticky top-0">
-      <Logo />
-      <NavMenu />
-    </header>
-  );
+// components/templates/home/portfolio-list.tsx (server): reads the data
+export default function PortfolioList() {
+  return <PortfolioFilter rows={portfolioRows()} keywords={usedKeywords()} counts={kindCounts()} />;
 }
+// components/templates/home/portfolio-filter.tsx ('use client'): holds the filter state
 ```
 
-### Pattern 3: Template Using Organisms
+### Pattern 3: Template Composing Its Own Parts
 
 ```typescript
-// components/templates/home.tsx
-import { Navigation } from '@/components/organisms/navigation';
-import { Footer } from '@/components/organisms/footer';
-
+// components/templates/home/home.tsx
 export default function HomeView() {
   return (
-    <main>
-      {/* Page-specific content structure */}
-      <section>{/* Hero */}</section>
-      <section>{/* Projects preview */}</section>
-      <section>{/* About */}</section>
-    </main>
+    <div>
+      <aside><IdentityColumn /></aside>
+      <main>
+        <section id="about"><About /></section>
+        <section id="career"><CareerTimeline /></section>
+        <section id="portfolio"><PortfolioList /></section>
+      </main>
+    </div>
   );
 }
 ```
@@ -657,9 +637,9 @@ export default function HomeView() {
 
 ```typescript
 // app/page.tsx
-import HomeView from '@/components/templates/home';
+import HomeView from '@/components/templates/home/home';
 
-export default function Page() {
+export default function Home() {
   return <HomeView />;
 }
 ```

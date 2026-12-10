@@ -1,13 +1,10 @@
-// Type declarations for CSS and other asset imports in Next.js
+// Type declarations for stylesheet imports.
 
-// CSS files
-declare module '*.css' {
-  const content: any;
-  export default content;
-}
+// Global stylesheets are imported for their side effect only.
+declare module '*.css';
 
-// CSS modules
+// CSS modules map class names to generated ones.
 declare module '*.module.css' {
-  const classes: { [key: string]: string };
+  const classes: Readonly<Record<string, string>>;
   export default classes;
 }

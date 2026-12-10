@@ -1,39 +1,38 @@
-import { Footer } from '@/components/organisms/footer';
-import { Navigation } from '@/components/organisms/navigation';
-import { GeistMono } from 'geist/font/mono';
-import { GeistSans } from 'geist/font/sans';
+import { SITE } from '@/lib/site';
 import type { Metadata } from 'next';
-import { Playfair_Display } from 'next/font/google';
-import type React from 'react';
-import { Suspense } from 'react';
+import { Geist, Geist_Mono } from 'next/font/google';
+import type { ReactNode } from 'react';
 import './globals.css';
 
-const playfair = Playfair_Display({
+// Google's build of Geist, as the approved prototype loads it: the npm `geist` build sets about 1.5% wider.
+// Characters outside the latin subset (→ ↗) fall back to the system font, as the prototype's do.
+// next/font reads its options statically, so each call spells them out.
+const geistSans = Geist({
   subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
+  variable: '--font-geist-sans',
+  adjustFontFallback: false,
+  fallback: ['system-ui', 'sans-serif'],
+});
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  adjustFontFallback: false,
+  fallback: ['system-ui', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
-  title: "Michael Han's Portfolio",
-  description: 'Software Engineer & IT Consultant based in Hong Kong. Building AI-first products with Gen-E2 methodology, full-stack web and mobile systems.',
-  generator: 'v0.app',
+  title: { default: SITE.name, template: `%s · ${SITE.name}` },
+  description: SITE.line,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body
-        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${playfair.variable} antialiased`}
-      >
-        <Navigation />
-        <Suspense fallback={null}>{children}</Suspense>
-        <Footer />
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

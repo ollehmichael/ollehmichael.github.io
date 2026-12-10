@@ -20,3 +20,13 @@ export type Project = {
 };
 
 export const Projects: Project[] = [...WorkProjects, ...PersonalProjects];
+
+/** Client work (from work.ts) or Michael's own project (from personal.ts). */
+export type ProjectKind = 'work' | 'personal';
+
+/** Which of the two source lists a project came from. */
+export function projectKind(project: Project): ProjectKind {
+  return WorkProjects.some((work) => work.id === project.id)
+    ? 'work'
+    : 'personal';
+}

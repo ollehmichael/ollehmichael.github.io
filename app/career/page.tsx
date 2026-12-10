@@ -1,9 +1,8 @@
-import CareerView from '@/components/templates/career';
+import RedirectNotice from '@/components/molecules/redirect-notice';
+import type { Metadata } from 'next';
 
-export default function Page() {
-  return (
-    <main className="min-h-screen pt-20">
-      <CareerView />
-    </main>
-  );
+export const metadata: Metadata = { title: 'Career', robots: { index: false } };
+
+export default function CareerMoved() {
+  return <RedirectNotice to="/#career" what="career timeline" />;
 }

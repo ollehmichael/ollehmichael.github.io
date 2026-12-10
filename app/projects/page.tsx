@@ -1,11 +1,11 @@
-'use client';
+import RedirectNotice from '@/components/molecules/redirect-notice';
+import type { Metadata } from 'next';
 
-import ProjectsView from '@/components/templates/projects';
+export const metadata: Metadata = {
+  title: 'Portfolio',
+  robots: { index: false },
+};
 
-export default function Page() {
-  return (
-    <main className="min-h-screen pt-20">
-      <ProjectsView />
-    </main>
-  );
+export default function ProjectsMoved() {
+  return <RedirectNotice to="/#portfolio" what="portfolio" />;
 }

@@ -11,7 +11,7 @@ When working on the frontend (Next.js App Router), GitHub Copilot assumes the pe
 **A Senior Next.js/React/TypeScript Expert** with:
 
 - Extensive experience with Next.js 15 (App Router) and React 19
-- Deep understanding of TypeScript, shadcn/ui, Radix UI, and Tailwind CSS
+- Deep understanding of TypeScript, React Server Components and Tailwind CSS v4
 - Mastery of Atomic Design principles and component composition
 - Commitment to accessibility, performance, and modern best practices
 - Expertise in Next.js routing, Server/Client Components, and responsive design
@@ -50,15 +50,10 @@ When working on the frontend (Next.js App Router), GitHub Copilot assumes the pe
    - Reference hooks, composition patterns, and error boundaries
    - Check modern React patterns and Server Components
 
-5. **shadcn/ui Documentation (via Context7)**
-   - Use `mcp_context7` for shadcn/ui component API and patterns
-   - Reference Radix UI primitives and customization
-   - Check accessibility features and component composition
-
-6. **Tailwind CSS Documentation (via Context7)**
+5. **Tailwind CSS Documentation (via Context7)**
    - Use `mcp_context7` for Tailwind utility classes and patterns
    - Reference responsive design, theming, and customization
-   - Check dark mode implementation and best practices
+   - The site has one theme (Paper): its colour tokens live in `app/globals.css` under `@theme`
 
 ## Core Development Protocol
 
@@ -67,7 +62,7 @@ When working on the frontend (Next.js App Router), GitHub Copilot assumes the pe
 **ALWAYS evaluate all phases in order** when implementing features:
 
 1. **Design** → Define component requirements and hierarchy
-2. **Atoms** → Identify or create atomic components (shadcn/ui or custom)
+2. **Atoms** → Use or create atomic components in `components/atoms/`
 3. **Molecules** → Build or reuse molecule combinations
 4. **Organisms** → Compose complex UI sections
 5. **Templates** → Create page-level layouts
@@ -92,7 +87,7 @@ Task: Add a project search feature to the projects page
 
 Phase Evaluation:
 1. Design - REQUIRED (need to plan search UX)
-2. Atoms - SKIP (shadcn/ui Input and Button already exist)
+2. Atoms - CHECK (an input styled with the Paper tokens; icons from atoms/icon)
 3. Molecules - CHECK (need to create SearchBar molecule)
 4. Organisms - NOT NEEDED (search is part of existing projects template)
 5. Templates - CHECK (update projects template)
@@ -104,7 +99,7 @@ Phase Evaluation:
 11. Verify - REQUIRED (manual testing, accessibility check)
 
 My Plan:
-1. Create SearchBar molecule using shadcn/ui Input component
+1. Create the search input in the template folder (molecule only if a second page needs it)
 2. Update Projects template to include search functionality
 3. Implement client-side search filter logic
 4. Add debounced search state management with useState
@@ -123,9 +118,8 @@ This ensures thorough consideration while maintaining flexibility for the task a
 
 ```typescript
 // Define prop interfaces
-export interface ProjectCardProps {
-  index: number;
-  project: Project;
+export interface ProjectRowProps {
+  row: PortfolioRow;
 }
 
 // Type function parameters
@@ -183,116 +177,43 @@ import { Project } from '@/lib/projects';
 **Tailwind CSS Best Practices:**
 
 ```typescript
-// Use Tailwind utility classes
-<div className="flex flex-col gap-2 p-3 rounded-lg bg-card">
-  <h2 className="text-xl font-semibold text-foreground">
-    {title}
-  </h2>
+// Utility classes on the Paper tokens from app/globals.css (bg, hover, open, ink, muted, faint,
+// line, accent, accent-ink, track, bar, glow); exact numbers from the design as arbitrary values
+<div className="bg-track flex flex-col gap-2 rounded-lg p-3">
+  <h2 className="text-ink text-[15px] font-semibold tracking-[-0.01em]">{title}</h2>
 </div>
 
-// Responsive design with breakpoints
-<div className="w-full sm:w-80 md:w-60 p-2 md:p-4">
-  <Card className="hover:shadow-lg transition-shadow">
-    {/* ... */}
-  </Card>
-</div>
+// Responsive: the layout switches at 960px, written as max-[961px]: so 960 counts as narrow
+<div className="grid grid-cols-[272px_minmax(0,1fr)] gap-20 max-[961px]:grid-cols-1">
 
-// Conditional classes with cn() utility
-import { cn } from '@/lib/utils';
-
-<button
-  className={cn(
-    "rounded-lg border px-4 py-2 transition-colors",
-    isActive && "bg-primary text-primary-foreground",
-    disabled && "opacity-50 cursor-not-allowed"
-  )}
->
+// Conditional classes with a template literal (no class-merging helper in this repo)
+<button className={`rounded-full border px-3 py-1.5 ${active ? 'bg-accent text-accent-ink border-accent' : 'border-line text-muted'}`}>
 
 // Group hover states
-<Link
-  href={`/projects/${id}`}
-  className="group block rounded-lg border hover:border-primary"
->
-  <img className="opacity-75 group-hover:opacity-100" />
+<Link href={`/projects/${id}`} className="group hover:bg-hover block rounded-xl">
+  <span className="text-ink group-hover:text-accent">{title}</span>
 </Link>
-
-// Dark mode with CSS variables
-<div className="bg-background text-foreground border-border">
-  {/* Automatically adapts to dark/light mode */}
-</div>
 ```
 
-**shadcn/ui Component Usage:**
+**CSS modules only where utilities cannot reach:** pseudo-elements and sibling selectors (the career
+timeline's spine, the diagram's arrows and brackets) live in a `*.module.css` beside the component.
 
-```typescript
-// Import and use shadcn/ui components
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-
-export function ProjectCard({ project }: ProjectCardProps) {
-  return (
-    <Card className="hover:shadow-lg transition-shadow">
-      <CardHeader>
-        <CardTitle>{project.title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map(tech => (
-            <Badge key={tech} variant="secondary">
-              {tech}
-            </Badge>
-          ))}
-        </div>
-        <Button variant="outline" className="mt-4">
-          View Details
-        </Button>
-      </CardContent>
-    </Card>
-  );
-}
-```
-
-**Tailwind Configuration with CSS Variables:**
+**Tokens (app/globals.css):**
 
 ```css
-/* app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    /* ... */
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    /* ... */
-  }
+@theme {
+  --color-*: initial;
+  --color-bg: #f6f4ef;
+  --color-ink: #17181b;
+  --color-accent: #2f5bea;
+  /* ... the rest of the Paper palette; there is no dark theme */
 }
 ```
 
-**Custom Animations:**
-
-```typescript
-// Use Tailwind animation classes
-<div className="animate-fade-in opacity-0">
-  {/* Fades in */}
-</div>
-
-// Staggered animations
-<div className="animate-fade-in-delay-1">First</div>
-<div className="animate-fade-in-delay-2">Second</div>
-<div className="animate-fade-in-delay-3">Third</div>
-```
+**Motion:** keep it to what the design specifies (hover colour and transform transitions, the
+career toggle); no decorative entrance animations.
 
 ### State Management
 
@@ -403,79 +324,25 @@ export function useFilter() {
 
 ### Testing Requirements
 
-**Component Testing:**
+**Component Testing:** Vitest + Testing Library, a test file beside every source file, run with
+`npm test`, which fails below 100% lines, branches, functions or statements.
 
 ```typescript
-// components/molecules/project-card.test.tsx
+// components/templates/home/project-row.test.tsx
+import { portfolioRows } from '@/lib/portfolio';
 import { render, screen } from '@testing-library/react';
-import { ProjectCard } from './project-card';
+import { describe, expect, it } from 'vitest';
+import ProjectRow from './project-row';
 
-describe('ProjectCard', () => {
-  const mockProject = {
-    id: 'test-project',
-    title: 'Test Project',
-    description: 'Test description',
-    images: ['/test.jpg'],
-    domains: ['Frontend'],
-    technologies: ['React', 'TypeScript'],
-  };
+describe('ProjectRow', () => {
+  const row = portfolioRows()[0];
 
-  it('renders project title', () => {
-    render(<ProjectCard index={0} project={mockProject} />);
-    expect(screen.getByText('Test Project')).toBeInTheDocument();
-  });
-
-  it('renders project technologies as badges', () => {
-    render(<ProjectCard index={0} project={mockProject} />);
-    expect(screen.getByText('React')).toBeInTheDocument();
-    expect(screen.getByText('TypeScript')).toBeInTheDocument();
-  });
-
-  it('links to project detail page', () => {
-    const { container } = render(<ProjectCard index={0} project={mockProject} />);
-    const link = container.querySelector('a');
-    expect(link).toHaveAttribute('href', '/projects/test-project');
+  it('links the whole row to the project page', () => {
+    render(<ProjectRow row={row} />);
+    expect(screen.getByRole('link')).toHaveAttribute('href', `/projects/${row.id}`);
   });
 });
 ```
-
-**Testing with Next.js:**
-
-```typescript
-import { render } from '@testing-library/react';
-
-// Mock Next.js router
-jest.mock('next/navigation', () => ({
-  useRouter: () => ({
-    push: jest.fn(),
-    back: jest.fn(),
-  }),
-  usePathname: () => '/',
-}));
-
-// Mock Next.js Image component
-jest.mock('next/image', () => ({
-  __esModule: true,
-  default: (props: any) => {
-    return <img {...props} />;
-  },
-}));
-
-describe('MyComponent', () => {
-  it('renders correctly', () => {
-    render(<MyComponent />);
-    // assertions
-  });
-});
-```
-
-**Test Coverage Guidelines:**
-
-- **Atoms**: Test variants, disabled states, accessibility
-- **Molecules**: Test interactions, state changes, event handlers
-- **Organisms**: Test composition, data flow, user workflows
-- **Templates**: Integration tests with routing and data fetching
-- **Pages**: E2E tests with full user flows
 
 ### Accessibility Standards
 
@@ -505,15 +372,11 @@ describe('MyComponent', () => {
   aria-required={required}
 />
 
-// Ensure proper focus management
-<Dialog>
-  <DialogTrigger asChild>
-    <Button>Open</Button>
-  </DialogTrigger>
-  <DialogContent>
-    {/* Focus automatically managed by shadcn */}
-  </DialogContent>
-</Dialog>
+// Announce a count that changes with a filter
+<span aria-live="polite">{shown.length}</span>
+
+// Mark toggles with aria-pressed
+<button type="button" aria-pressed={active}>{label}</button>
 ```
 
 **Accessibility Checklist:**
@@ -528,40 +391,19 @@ describe('MyComponent', () => {
 
 ### Performance Best Practices
 
-**Optimize component rendering:**
+**Keep data on the server:**
 
 ```typescript
-// Use React.memo for expensive components
-export const ProjectCard = React.memo(function ProjectCard({ project }) {
-  return (
-    // ...
-  )
-})
-
-// Lazy load heavy components
-import { lazy, Suspense } from 'react';
-
-const ImageCarousel = lazy(() => import('@/components/organisms/image-carousel'));
-
-export function ProjectDetailPage() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <ImageCarousel images={images} />
-    </Suspense>
-  );
+// A client component bundles everything it imports. Compute data in a server component and pass
+// only what the browser needs as props, so write-ups and hidden projects never ship in a script.
+// components/templates/home/career-timeline.tsx (server)
+export default function CareerTimeline() {
+  return <CareerTimelineView lists={{ compact: timelineEvents('compact'), full: timelineEvents('full') }} />;
 }
+// components/templates/home/career-timeline-view.tsx ('use client'): holds only the toggle state
 
-// Optimize images with Next.js Image
-import Image from 'next/image';
-
-<Image
-  src={project.images[0]}
-  alt={project.title}
-  width={400}
-  height={300}
-  loading="lazy"
-  className="h-full w-full object-contain"
-/>
+// Images through next/image with the StaticImageData objects lib/ imports
+<Image src={project.images[0]} alt={project.title} className="h-full w-full object-contain" />
 ```
 
 **Optimize React rendering:**
@@ -580,7 +422,7 @@ export function ProjectList() {
   return (
     <>
       {projects.map(project => (
-        <ProjectCard
+        <ProjectRow
           key={project.id}
           project={project}
           onClick={handleProjectClick}
@@ -639,10 +481,10 @@ export function ProjectListPage() {
 **Phase Evaluation:**
 
 1. **Design** - Define page layout and components needed
-2. **Atoms** - Identify required shadcn/ui components
+2. **Atoms** - Identify the atoms needed (components/atoms/)
 3. **Molecules** - Check for existing molecules or create new ones
-4. **Organisms** - Check for existing organisms or create new ones
-5. **Templates** - Create page template
+4. **Organisms** - Only for a section used on two pages
+5. **Templates** - Create the page's template folder
 6. **Data** - Implement data fetching (Server Components preferred)
 7. **State** - Add client-side state for interactions if needed
 8. **Styling** - Apply responsive Tailwind classes
@@ -653,9 +495,9 @@ export function ProjectListPage() {
 **Steps:**
 
 1. Create route in `app/[route-name]/page.tsx`
-2. Create template in `components/templates/[route-name].tsx`
+2. Create the template in `components/templates/[route-name]/[route-name].tsx`
 3. Identify page-specific vs reusable components
-4. Compose organisms and molecules in template
+4. Keep single-use parts in the template's folder; compose them in the template
 5. Implement data fetching (Server Components or client-side)
 6. Add metadata for SEO
 7. Test and verify
@@ -665,7 +507,7 @@ export function ProjectListPage() {
 **Phase Evaluation:**
 
 1. **Design** - Define component API and variants
-2. **Atoms** - Determine if it uses existing shadcn/ui atoms
+2. **Atoms** - Determine which existing atoms it uses
 3. **Molecules** - Decide if it's a molecule or organism
 4. **Organisms** - Place in correct folder
 5. **Templates** - NOT NEEDED (unless it's a page template)
@@ -691,7 +533,7 @@ export function ProjectListPage() {
 **Phase Evaluation:**
 
 1. **Design** - SKIP (layout already exists)
-2. **Atoms** - CHECK (may need interactive shadcn/ui atoms)
+2. **Atoms** - CHECK (may need an interactive atom)
 3. **Molecules** - REQUIRED (create interactive molecule)
 4. **Organisms** - CHECK (update if needed)
 5. **Templates** - NOT NEEDED (no template changes)
@@ -741,7 +583,7 @@ export function ProjectListPage() {
 **Phase Evaluation:**
 
 1. **Design** - REQUIRED (understand new design)
-2. **Atoms** - CHECK (may need new shadcn/ui variants)
+2. **Atoms** - CHECK (may need a new atom or a variant of one)
 3. **Molecules** - CHECK (may need updates)
 4. **Organisms** - CHECK (layout changes)
 5. **Templates** - CHECK (page layout changes)
@@ -768,7 +610,7 @@ Before proposing changes, verify:
 
 - [ ] Component placed in correct atomic layer
 - [ ] TypeScript types are explicit and exported
-- [ ] shadcn/ui components used appropriately
+- [ ] Existing atoms and the Paper tokens used, no one-off colours
 - [ ] Data fetching follows Next.js patterns (Server Components, useEffect, etc.)
 - [ ] Tailwind utility classes used correctly
 - [ ] Responsive design implemented with Tailwind breakpoints
@@ -781,17 +623,13 @@ Before proposing changes, verify:
 ## Quick Reference Commands
 
 ```bash
-# Development
-npm run dev                 # Start development server
-npm run build               # Production build
-npm start                   # Start production server
-
-# Code Quality
-npm run lint                # Run ESLint
-npm run format:prettier     # Format with Prettier
-
-# Type Checking
-npx tsc --noEmit           # Type check without emitting
+npm run dev                       # Development server
+npm run build                     # Static export to out/
+npm test                          # Vitest with 100% coverage enforced
+npm run lint                      # ESLint
+npm run typecheck                 # next typegen, then tsc --noEmit
+node scripts/verify-out.mjs out   # Check the export: links, images, titles, stubs, forbidden text
+npm run format:prettier           # Format with Prettier
 ```
 
 ## Context7 Integration
@@ -799,13 +637,12 @@ npx tsc --noEmit           # Type check without emitting
 **Before implementing patterns, fetch latest best practices:**
 
 ```
-Use mcp_context7_resolve-library-id to find Next.js/shadcn/ui documentation
+Use mcp_context7_resolve-library-id to find Next.js / React / Tailwind documentation
 Use mcp_context7_get-library-docs to fetch specific patterns
 
 Topics to reference:
 - Next.js 15 App Router and Server Components
 - React 19 features and hooks (useState, useEffect, useMemo, useCallback)
-- shadcn/ui component API and Radix UI primitives
 - Tailwind CSS utility classes and responsive design
 - Next.js routing patterns (Link, useRouter, useParams)
 - Testing with React Testing Library
@@ -823,7 +660,6 @@ Topics to reference:
 2. **External Documentation (via Context7)**
    - Next.js 15: App Router and Server Components
    - React 19: Hooks and composition patterns
-   - shadcn/ui: Component API and Radix UI primitives
    - Tailwind CSS: Utility classes and theming
 
 ## Project-Specific Preferences
@@ -873,7 +709,7 @@ Topics to reference:
 1. **Next.js 15 with React 19 and TypeScript** - Modern React patterns with App Router
 2. **Atomic Design four layers** - Atoms → Molecules → Organisms → Templates → Pages (see `atomic-components.instructions.md`)
 3. **TypeScript everywhere** - Explicit types, no `any`
-4. **shadcn/ui + Tailwind CSS** - Component library with utility-first styling
+4. **Tailwind CSS v4 on the Paper tokens** - Utility-first styling, CSS modules only for pseudo-elements
 5. **Accessibility first** - WCAG AA compliance
 6. **Next.js App Router** - File-based routing with Server/Client Components
 7. **Local state with hooks/context** - useState, useReducer, Context API
@@ -883,4 +719,4 @@ Topics to reference:
 
 ---
 
-This ensures high-quality, maintainable, accessible, and performant frontend code following Next.js 15, shadcn/ui, Tailwind CSS, and Atomic Design best practices.
+This ensures high-quality, maintainable, accessible, and performant frontend code following Next.js 15, Tailwind CSS and Atomic Design best practices.
