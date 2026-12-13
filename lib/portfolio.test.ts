@@ -267,12 +267,10 @@ describe('portfolioRows', () => {
     expect(row('iconic').icon).toBe(icon);
   });
 
-  it('shows the first screenshot unless there is none or it is held', () => {
+  it('shows the first screenshot unless there is none', () => {
     add({ id: 'pictured', images: [image] });
-    add({ id: 'vip-loyalty-two', images: [image] });
     add({ id: 'bare' });
     expect(row('pictured').image).toBe(image);
-    expect(row('vip-loyalty-two').image).toBeNull();
     expect(row('bare').image).toBeNull();
   });
 });
@@ -399,10 +397,6 @@ describe('galleryImages', () => {
   it('returns every screenshot', () => {
     const images = [image, image];
     expect(galleryImages(fixture({ images }))).toBe(images);
-  });
-
-  it.each(['vip-loyalty', 'digital-signage-2'])('holds back %s', (id) => {
-    expect(galleryImages(fixture({ id, images: [image] }))).toEqual([]);
   });
 });
 

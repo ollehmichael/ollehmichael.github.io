@@ -27,10 +27,10 @@ const section = (name: string) =>
 
 describe('ProjectDetailsView', () => {
   it('puts the facts beside the story, the takeaways and the pager', () => {
-    show('ai-presales-pipeline');
+    show('gen-e2-methodology');
     expect(
       within(screen.getByRole('complementary')).getByTestId('facts')
-    ).toHaveTextContent('ai-presales-pipeline');
+    ).toHaveTextContent('gen-e2-methodology');
     const main = within(screen.getByRole('main'));
     expect(main.getByRole('navigation')).toBeInTheDocument();
     expect(section('The story')).toBeInTheDocument();

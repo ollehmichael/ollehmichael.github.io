@@ -35,9 +35,10 @@ describe('data layer, integrated', () => {
     expect(usedKeywords().length).toBeGreaterThan(0);
   });
 
-  it('never shows a placeholder or a held screenshot', () => {
+  it('never shows a placeholder, and a diagram row keeps its icon', () => {
     expect(rows.find((r) => r.id === 'digital-signage')?.image).toBeNull();
-    expect(galleryImages(getProject('vip-loyalty')!)).toEqual([]);
+    expect(galleryImages(getProject('vip-loyalty')!)).toHaveLength(1);
+    expect(rows.find((r) => r.id === 'vip-loyalty')?.image).toBeNull();
     const all = rows.flatMap((r) => {
       const p = getProject(r.id)!;
       return [

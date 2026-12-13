@@ -119,11 +119,13 @@ const DOMAIN_ICONS: [Domain, IconName][] = [
   [DOMAINS.WEB, 'web'],
 ];
 
-/** Id prefixes whose screenshots show a client's branding while the text anonymises it. */
-const HELD_IMAGES = ['vip-loyalty', 'digital-signage'];
-
 /** Projects whose images are diagrams or text-heavy captures: their row keeps its icon, since text turns to mush at thumbnail size. */
 const ICON_ROWS = [
+  'ai-presales-pipeline',
+  'bcorp-certification',
+  'data-visualization-dashboard',
+  'luxury-whatsapp-integration-poc',
+  'vip-loyalty',
   'clp-ai-sdlc-harness-validation',
   'ecommerce-platform',
   'oocl-duo-harness',
@@ -243,10 +245,6 @@ function dateKey(date: string): number {
   return yearly ? Number(yearly[0]) * 12 : -1;
 }
 
-function isHeld(project: Project): boolean {
-  return HELD_IMAGES.some((prefix) => project.id.startsWith(prefix));
-}
-
 /** The live products, then the case studies in PINNED order, then everything else newest first. */
 function orderedProjects(): Project[] {
   const shown = visibleProjects();
@@ -294,7 +292,7 @@ export interface PortfolioRow {
   /** Four-digit year, or null when undated. */
   year: string | null;
   kind: ProjectKind;
-  /** The first screenshot, or null when there is none or it is held back. */
+  /** The first screenshot, or null when there is none. */
   image: StaticImageData | null;
   icon: IconName;
   caseStudy: boolean;
@@ -357,9 +355,9 @@ export function projectFacts(project: Project): ProjectFacts {
   };
 }
 
-/** The screenshots a project page shows: none when they are held back. */
+/** The screenshots a project page shows. */
 export function galleryImages(project: Project): StaticImageData[] {
-  return isHeld(project) ? [] : project.images;
+  return project.images;
 }
 
 export interface PagerLink {

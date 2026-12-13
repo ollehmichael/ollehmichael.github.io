@@ -8,6 +8,11 @@ import RenewableEnergyTradingInventory from '@/public/projects/renewable-energy-
 import RenewableEnergyTradingWeChatDashboard from '@/public/projects/renewable-energy-trading-wechat-dashboard.png';
 import EcomportalHome from '@/public/projects/ecomportal-home.png';
 import EcomportalJobs from '@/public/projects/ecomportal-jobs.png';
+import AiPresalesPipelineFlow from '@/public/projects/ai-presales-pipeline-flow.png';
+import BcorpImpactAreas from '@/public/projects/bcorp-impact-areas.png';
+import DataVisualizationPipeline from '@/public/projects/data-visualization-pipeline.png';
+import LuxuryWhatsappFlow from '@/public/projects/luxury-whatsapp-flow.png';
+import VipLoyaltyGrowth from '@/public/projects/vip-loyalty-growth.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -230,7 +235,7 @@ export const WorkProjects: Project[] = [
     fullDescription: [
       'Luxury customers expect perfection, and this VIP loyalty app had to deliver. Launched across 2 major regional markets on both Apple Store and Google Play Store, we improved the average monthly user count from 500+ to over 7000+, all seeking personalized rewards and exclusive experiences. Leading QA testing meant obsessing over every interaction on iOS and Android—no compromises, especially for a client operating at this large of a scale. Multiple dashboards tracked user activity and system health in real-time, catching issues before customers did. From pre-launch planning to post-release firefighting, the entire journey was a collaboration with Scrum Masters and Product Owners, ensuring every feature aligned with what truly mattered.',
     ],
-    images: [],
+    images: [VipLoyaltyGrowth],
     date: 'Jun 2024',
     domains: [DOMAINS.MOBILE, DOMAINS.CLOUD_INFRA, DOMAINS.DEVSECOPS],
     technologies: [
@@ -312,7 +317,7 @@ export const WorkProjects: Project[] = [
     fullDescription: [
       'Sales managers at Pernod Ricard, a leading global wine and spirits group, were drowning in data but starving for insights. We built an automated ETL pipeline that transformed chaos into clarity. Real-time business intelligence became accessible at their fingertips, cutting processing time dramatically. The pipeline pulled data from Snowflake, Azure Data Lake, and Magento, then visualized it through Microsoft PowerBI dashboards that actually made sense. Behind the scenes, Azure Functions orchestrated the entire flow, and Agile under Scrum Principles kept the team moving fast.',
     ],
-    images: [],
+    images: [DataVisualizationPipeline],
     date: 'Jan 2023',
     domains: [
       DOMAINS.DATA,
@@ -495,7 +500,7 @@ export const WorkProjects: Project[] = [
       "B Corp certification isn't just a badge — it's a rigorous third-party verification that a company meets the highest standards of social and environmental performance, accountability, and transparency. Getting certified is a serious undertaking.",
       "I contributed to PALO IT's B Corp certification process as a core team member, and as a facilitator of {Digital Collage Workshops|font-semibold} — a climate awareness exercise designed to engage employees and stakeholders in the sustainability conversation. It's one thing to pass the certification. It's another to make sustainability part of how the company actually thinks.",
     ],
-    images: [],
+    images: [BcorpImpactAreas],
     date: '2023',
     domains: [DOMAINS.SUSTAINABILITY],
     technologies: [],
@@ -753,7 +758,7 @@ export const WorkProjects: Project[] = [
       '✅ Scrum Poker skill generates {Traditional vs. Gen-e2 Fibonacci estimates|font-semibold} using 6 developer-persona agents',
       '✅ Transformed the pre-commitment process — from idea to {multiple 90%-complete POCs|font-semibold text-primary}, reducing RFP friction',
     ],
-    images: [],
+    images: [AiPresalesPipelineFlow],
     date: 'Apr 2025',
     domains: [DOMAINS.AI_POWERED, DOMAINS.BACKEND, DOMAINS.OTHERS],
     technologies: [
@@ -850,7 +855,7 @@ export const WorkProjects: Project[] = [
     ],
     lessons: [],
     achievements: [],
-    images: [],
+    images: [LuxuryWhatsappFlow],
     date: 'Nov 2026',
     domains: [DOMAINS.MOBILE, DOMAINS.BACKEND],
     technologies: [
