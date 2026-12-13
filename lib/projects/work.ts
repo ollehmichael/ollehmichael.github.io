@@ -6,6 +6,8 @@ import CyclopsDashboardAd from '@/public/projects/cyclops-dashboard.png';
 import ImpactTrackerSlide from '@/public/projects/impact-tracker-slide.png';
 import RenewableEnergyTradingInventory from '@/public/projects/renewable-energy-trading-inventory.png';
 import RenewableEnergyTradingWeChatDashboard from '@/public/projects/renewable-energy-trading-wechat-dashboard.png';
+import EcomportalHome from '@/public/projects/ecomportal-home.png';
+import EcomportalJobs from '@/public/projects/ecomportal-jobs.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -514,7 +516,7 @@ export const WorkProjects: Project[] = [
     fullDescription: [
       'The eCommerce industry moves fast, and job seekers needed a platform that could keep up. Ecomportal was struggling with bugs and performance issues that frustrated users daily. We tore through the codebase, resolving 85% of all identified bugs while completely overhauling the user experience. Server-side rendering components transformed load times, making the platform feel instant. Built with Next.js, TypeScript, and Radix UI, backed by MongoDB and Algolia Search Engine for lightning-fast job searches. Stripe handled payments seamlessly, while Google Search Console optimized discoverability. What emerged was a job board that finally matched the speed of the industry it served.',
     ],
-    images: [],
+    images: [EcomportalHome, EcomportalJobs],
     date: 'May 2024',
     domains: [DOMAINS.WEB, DOMAINS.BACKEND],
     technologies: [

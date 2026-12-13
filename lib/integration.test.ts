@@ -17,8 +17,8 @@ import { techStack } from './techStack';
 describe('data layer, integrated', () => {
   const rows = portfolioRows();
 
-  it('lists the 33 shown projects, the live product and case studies first, every line plain text', () => {
-    expect(rows).toHaveLength(33);
+  it('lists the 32 shown projects, the live product and case studies first, every line plain text', () => {
+    expect(rows).toHaveLength(32);
     expect(rows.slice(0, 4).map((r) => r.id)).toEqual([
       'pocket-chiro',
       'digital-signage',
@@ -31,7 +31,7 @@ describe('data layer, integrated', () => {
       expect(row.line).not.toMatch(/\{[^}]*\|[^}]*\}|\]\(/);
       expect(row.tags.length).toBeLessThanOrEqual(4);
     }
-    expect(kindCounts()).toEqual({ all: 33, work: 20, personal: 13 });
+    expect(kindCounts()).toEqual({ all: 32, work: 19, personal: 13 });
     expect(usedKeywords().length).toBeGreaterThan(0);
   });
 

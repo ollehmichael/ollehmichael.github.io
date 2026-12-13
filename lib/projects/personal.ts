@@ -10,6 +10,8 @@ import MyPortfolioV1AboutMe from '@/public/projects/my-portfolio-v1-about-me.png
 import MyPortfolioV1Home from '@/public/projects/my-portfolio-v1-home.png';
 import MyPortfolioV1Projects from '@/public/projects/my-portfolio-v1-projects.png';
 import MyPortfolioV3Portfolio from '@/public/projects/my-portfolio-v3-portfolio.png';
+import MyPortfolioV2Career from '@/public/projects/my-portfolio-v2-career.png';
+import ProjectHumankindAvatars from '@/public/projects/project-humankind-avatars.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -239,7 +241,7 @@ export const PersonalProjects: Project[] = [
       'As {Tech Lead and Co-founder|font-semibold text-primary}, I built the generative art engine — a Python script that randomly combined image layers to produce a unique artwork pool. I also led the technical architecture: deploying {omnichain smart contracts|font-semibold} via [LayerZero Protocol](https://layerzero.network), enabling cross-chain compatibility.',
       'Beyond the contracts, I managed a team of {3 developers and 3 graphic artists|font-semibold}, coordinating across creative and technical workstreams. We grew a Discord community to over {2,000 members|font-semibold text-success}.',
     ],
-    images: [],
+    images: [ProjectHumankindAvatars],
     date: 'Jun 2022',
     domains: [DOMAINS.BLOCKCHAIN, DOMAINS.WEB],
     technologies: [
@@ -313,7 +315,7 @@ export const PersonalProjects: Project[] = [
       '✅ Designed and developed entirely by AI',
       '✅ Finished refactoring from v1.0 to v2.0 in 20 hours',
     ],
-    images: [],
+    images: [MyPortfolioV2Career],
     date: 'Oct 2025',
     domains: [DOMAINS.WEB],
     technologies: [

@@ -125,8 +125,10 @@ const HELD_IMAGES = ['vip-loyalty', 'digital-signage'];
 /** Projects whose images are diagrams or text-heavy captures: their row keeps its icon, since text turns to mush at thumbnail size. */
 const ICON_ROWS = [
   'clp-ai-sdlc-harness-validation',
+  'ecommerce-platform',
   'oocl-duo-harness',
   'oocl-gen-e2-scaling',
+  'portfolio-website-v2',
   'portfolio-website-v3',
 ];
 
@@ -138,6 +140,7 @@ const SUMMARY_LIMIT = 200;
 export const HIDDEN_PROJECTS: readonly string[] = [
   'nomsnacks',
   'influencer-marketplace',
+  'sketch-basketball-website',
 ];
 
 /** Products people can use today: pinned above the case studies, marked "Live product". */
