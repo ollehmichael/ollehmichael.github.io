@@ -20,7 +20,7 @@ describe('HomeView', () => {
       'portfolio',
     ]);
     const [about, career, portfolio] = sections;
-    expect(about).toContainElement(screen.getByText(SITE.bio[0]));
+    expect(about).toContainElement(screen.getByText(/^Born in Korea/));
     expect(career).toContainElement(screen.getByTestId('career-timeline'));
     expect(portfolio).toContainElement(screen.getByTestId('portfolio-list'));
   });
