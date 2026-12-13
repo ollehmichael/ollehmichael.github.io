@@ -17,6 +17,8 @@
   --color-glow: rgb(47 91 234 / 0.28);
   /* The one exception to the single accent: marks a product people can use today. */
   --color-live: #1b6e47;
+  /* The second: marks a project whose client stays unnamed under NDA. */
+  --color-nda: #b42318;
 
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;

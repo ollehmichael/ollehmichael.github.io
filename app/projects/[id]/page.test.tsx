@@ -9,12 +9,13 @@ import ProjectPage, {
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
 
 describe('project route', () => {
-  it('builds one page per shown project, 32, and none for the empty or hidden ones', () => {
+  it('builds one page per shown project, 31, and none for the empty or hidden ones', () => {
     const ids = generateStaticParams().map((p) => p.id);
-    expect(ids).toHaveLength(32);
+    expect(ids).toHaveLength(31);
     expect(ids).not.toContain('lnl-ai-powered-delivery');
     expect(ids).not.toContain('nomsnacks');
     expect(ids).not.toContain('sketch-basketball-website');
+    expect(ids).not.toContain('cover-finance');
     expect(dynamicParams).toBe(false);
   });
 

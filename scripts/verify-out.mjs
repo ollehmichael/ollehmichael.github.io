@@ -35,6 +35,7 @@ const FORBIDDEN = [
   'nomsnacks',
   'influencer-marketplace',
   'sketch-basketball-website',
+  'cover-finance',
 ];
 // Clients the site describes without naming, as the SHA-256 of each exact word, so this public file
 // does not name them either.

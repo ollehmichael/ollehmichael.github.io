@@ -120,9 +120,15 @@ const DOMAIN_ICONS: [Domain, IconName][] = [
 ];
 
 /** Projects whose images are diagrams or text-heavy captures: their row keeps its icon, since text turns to mush at thumbnail size. */
+/** Projects whose client stays unnamed under NDA: their row shows an NDA sign in the thumbnail slot. */
+const NDA_PROJECTS = [
+  'digital-signage',
+  'luxury-whatsapp-integration-poc',
+  'vip-loyalty',
+];
+
 const ICON_ROWS = [
   'ai-gile',
-  'cover-finance',
   'gen-e2-vscode-extension',
   'milo-v1',
   'milo-v2',
@@ -148,6 +154,7 @@ export const HIDDEN_PROJECTS: readonly string[] = [
   'nomsnacks',
   'influencer-marketplace',
   'sketch-basketball-website',
+  'cover-finance',
 ];
 
 /** Products people can use today: pinned above the case studies, marked "Live product". */
@@ -280,6 +287,7 @@ function rowOf(project: Project): PortfolioRow {
     icon: iconOf(project),
     caseStudy: PINNED.includes(project.id),
     liveProduct: LIVE_PRODUCTS.includes(project.id),
+    nda: NDA_PROJECTS.includes(project.id),
   };
 }
 
@@ -302,6 +310,8 @@ export interface PortfolioRow {
   icon: IconName;
   caseStudy: boolean;
   liveProduct: boolean;
+  /** The client stays unnamed under NDA. */
+  nda: boolean;
 }
 
 /** The live products, then the three case studies, then newest first, undated last. */

@@ -35,7 +35,7 @@ describe('Lessons', () => {
   });
 
   it('reads a single takeaway without a heading as prose', () => {
-    const { lessons, root } = show('cover-finance');
+    const { lessons, root } = show('milo-v1');
     expect(lessons).toHaveLength(1);
     expect(root).not.toHaveClass('grid');
     expect(root.querySelectorAll('p')).toHaveLength(2);

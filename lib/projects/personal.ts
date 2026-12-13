@@ -13,8 +13,6 @@ import MyPortfolioV3Portfolio from '@/public/projects/my-portfolio-v3-portfolio.
 import MyPortfolioV2Career from '@/public/projects/my-portfolio-v2-career.png';
 import ProjectHumankindAvatars from '@/public/projects/project-humankind-avatars.png';
 import AiGileRoles from '@/public/projects/ai-gile-roles.png';
-import CoverFinanceOfferings from '@/public/projects/cover-finance-offerings.png';
-import CoverFinanceStack from '@/public/projects/cover-finance-stack.png';
 import MiloV1Brigade from '@/public/projects/milo-v1-brigade.png';
 import MiloV2Architecture from '@/public/projects/milo-v2-architecture.png';
 import { Project } from '.';
@@ -211,7 +209,7 @@ export const PersonalProjects: Project[] = [
       'My focus was the frontend — architecting the React.js application, integrating {Web3.js|font-semibold} and {Ethers.js|font-semibold} for on-chain interactions, and implementing the Solidity smart contract interfaces that powered the product experience. I contributed to both product design and the tokenomics architecture.',
       'We launched during the height of DeFi summer, building fast in a rapidly evolving ecosystem where the rules were being written in real time.',
     ],
-    images: [CoverFinanceOfferings, CoverFinanceStack],
+    images: [],
     date: 'Dec 2022',
     domains: [DOMAINS.BLOCKCHAIN, DOMAINS.WEB],
     technologies: [

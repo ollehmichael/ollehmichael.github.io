@@ -22,6 +22,7 @@ function rowOf(
     icon: 'work',
     caseStudy: false,
     liveProduct: false,
+    nda: false,
   };
 }
 

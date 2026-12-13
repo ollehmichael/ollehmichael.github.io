@@ -132,7 +132,7 @@ describe('portfolioRows', () => {
     expect(rows.map((r) => r.caseStudy)).toEqual(
       rows.map((_, i) => i >= 1 && i < 4)
     );
-    expect(rows).toHaveLength(32);
+    expect(rows).toHaveLength(31);
     expect(rows.map((r) => r.id)).not.toContain('lnl-ai-powered-delivery');
     expect(rows.map((r) => r.id)).not.toContain('influencer-marketplace');
   });
@@ -326,7 +326,7 @@ describe('usedKeywords', () => {
 
 describe('kindCounts', () => {
   it('counts the shown projects per kind', () => {
-    expect(kindCounts()).toEqual({ all: 32, work: 19, personal: 13 });
+    expect(kindCounts()).toEqual({ all: 31, work: 19, personal: 12 });
   });
 });
 

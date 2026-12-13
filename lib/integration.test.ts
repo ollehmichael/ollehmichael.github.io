@@ -17,8 +17,8 @@ import { techStack } from './techStack';
 describe('data layer, integrated', () => {
   const rows = portfolioRows();
 
-  it('lists the 32 shown projects, the live product and case studies first, every line plain text', () => {
-    expect(rows).toHaveLength(32);
+  it('lists the 31 shown projects, the live product and case studies first, every line plain text', () => {
+    expect(rows).toHaveLength(31);
     expect(rows.slice(0, 4).map((r) => r.id)).toEqual([
       'pocket-chiro',
       'digital-signage',
@@ -31,7 +31,7 @@ describe('data layer, integrated', () => {
       expect(row.line).not.toMatch(/\{[^}]*\|[^}]*\}|\]\(/);
       expect(row.tags.length).toBeLessThanOrEqual(4);
     }
-    expect(kindCounts()).toEqual({ all: 32, work: 19, personal: 13 });
+    expect(kindCounts()).toEqual({ all: 31, work: 19, personal: 12 });
     expect(usedKeywords().length).toBeGreaterThan(0);
   });
 
@@ -39,6 +39,16 @@ describe('data layer, integrated', () => {
     expect(rows.find((r) => r.id === 'digital-signage')?.image).toBeNull();
     expect(galleryImages(getProject('vip-loyalty')!)).toHaveLength(1);
     expect(rows.find((r) => r.id === 'vip-loyalty')?.image).toBeNull();
+    expect(
+      rows
+        .filter((r) => r.nda)
+        .map((r) => r.id)
+        .sort()
+    ).toEqual([
+      'digital-signage',
+      'luxury-whatsapp-integration-poc',
+      'vip-loyalty',
+    ]);
     const all = rows.flatMap((r) => {
       const p = getProject(r.id)!;
       return [

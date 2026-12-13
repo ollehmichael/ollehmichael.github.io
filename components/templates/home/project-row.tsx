@@ -16,7 +16,20 @@ export default function ProjectRow({ row }: ProjectRowProps) {
       className="group hover:bg-hover -mx-3.5 grid grid-cols-[120px_minmax(0,1fr)_auto] gap-5 rounded-xl px-3.5 py-[18px] transition-colors duration-200 max-[961px]:grid-cols-[72px_minmax(0,1fr)] max-[961px]:gap-x-3.5 max-[961px]:gap-y-2"
     >
       <span className="border-line bg-track group-hover:border-faint mt-[3px] grid aspect-[16/10] w-[120px] place-items-center self-start overflow-hidden rounded-[10px] border transition-colors duration-200 max-[961px]:w-[72px]">
-        {row.image ? (
+        {row.nda ? (
+          <span
+            className="flex flex-col items-center gap-1"
+            title="Client name withheld under NDA"
+          >
+            <Icon
+              name="shield"
+              className="text-nda h-[22px] w-[22px] max-[961px]:h-[18px] max-[961px]:w-[18px]"
+            />
+            <span className="text-nda font-mono text-[11px] leading-none font-semibold tracking-[0.12em] max-[961px]:text-[9.5px]">
+              NDA
+            </span>
+          </span>
+        ) : row.image ? (
           <Image
             src={row.image}
             alt=""

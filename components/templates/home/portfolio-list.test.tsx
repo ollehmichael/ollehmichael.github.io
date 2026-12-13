@@ -9,7 +9,7 @@ describe('PortfolioList', () => {
     render(<PortfolioList />);
 
     const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(32);
+    expect(links).toHaveLength(31);
     const top = [...LIVE_PRODUCTS, ...PINNED];
     expect(
       links.slice(0, top.length).map((link) => link.getAttribute('href'))

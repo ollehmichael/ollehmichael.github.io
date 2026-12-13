@@ -16,6 +16,7 @@ const row: PortfolioRow = {
   icon: 'anchor',
   caseStudy: false,
   liveProduct: false,
+  nda: false,
 };
 
 describe('ProjectRow', () => {
@@ -55,6 +56,25 @@ describe('ProjectRow', () => {
     );
     expect(container.querySelector('[data-icon]')).toBeNull();
     expect(screen.getByText('Case study')).toBeInTheDocument();
+  });
+
+  it('shows a red NDA sign in place of the image when the client stays unnamed', () => {
+    const { container } = render(
+      <ProjectRow
+        row={{
+          ...row,
+          image: { src: '/projects/demo.png', width: 64, height: 40 },
+          nda: true,
+        }}
+      />
+    );
+
+    expect(screen.getByText('NDA')).toHaveClass('text-nda');
+    expect(
+      screen.getByTitle('Client name withheld under NDA')
+    ).toBeInTheDocument();
+    expect(container.querySelector('[data-icon="shield"]')).not.toBeNull();
+    expect(container.querySelector('img')).toBeNull();
   });
 
   it('marks a live product', () => {
