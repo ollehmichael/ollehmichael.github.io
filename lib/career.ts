@@ -37,8 +37,7 @@ export interface TimelineEvent {
 /** The short company name for each card. */
 const CAREER_SHORT: Partial<Record<string, string>> = {
   'PALO IT Hong Kong Limited': 'PALO IT',
-  'Pocket Chiro (Self-Employed)': 'Pocket Chiro',
-  'Influencer Marketplace (Self-Employed)': 'Influencer Marketplace',
+  'Knowbi (Self-Employed)': 'Knowbi',
   'HK Developer Network (Self-Organized)': 'HK Developer Network',
   'Ecomportal (Self-Employed)': 'Ecomportal',
   'Cover Finance (Self-Employed)': 'Cover Finance',
@@ -59,8 +58,7 @@ const ICON: Partial<Record<string, IconName>> = {
   'Fairy Tales Retold (Self-Employed)': 'book',
   'Cover Finance (Self-Employed)': 'chain',
   'Ecomportal (Self-Employed)': 'web',
-  'Influencer Marketplace (Self-Employed)': 'rocket',
-  'Pocket Chiro (Self-Employed)': 'mobile',
+  'Knowbi (Self-Employed)': 'mobile',
 };
 
 /** Left out of the timeline altogether. */
@@ -69,7 +67,7 @@ const EXCLUDED = 'HK Developer Network (Self-Organized)';
 /** The roles the compact timeline shows; a null position means any role at that company. */
 const NOTABLE: { company: string; position: string | null }[] = [
   { company: 'PALO IT Hong Kong Limited', position: null },
-  { company: 'Pocket Chiro (Self-Employed)', position: null },
+  { company: 'Knowbi (Self-Employed)', position: null },
   { company: 'Freelance (Self-Employed)', position: null },
   { company: 'Dayta AI Limited', position: 'Junior Software Developer' },
   { company: 'Korean Army Training Center', position: null },

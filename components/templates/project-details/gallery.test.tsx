@@ -1,8 +1,8 @@
 import { galleryImages, getProject } from '@/lib/portfolio';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import Gallery from './gallery';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import Gallery, { ROTATE_MS } from './gallery';
 
 function show(id: string) {
   const project = getProject(id)!;
@@ -39,5 +39,54 @@ describe('Gallery', () => {
     expect(pressed()).toEqual(['false', 'false', 'true']);
     expect(main).toHaveAttribute('src', images[2].src);
     expect(screen.getByRole('link')).toHaveAttribute('href', images[2].src);
+  });
+
+  describe('rotation', () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
+
+    const tick = () => act(() => vi.advanceTimersByTime(ROTATE_MS));
+
+    it('moves to the next screenshot on its own, wrapping at the end', () => {
+      show('portfolio-website-v1');
+      tick();
+      expect(pressed()).toEqual(['false', 'true', 'false']);
+      tick();
+      tick();
+      expect(pressed()).toEqual(['true', 'false', 'false']);
+    });
+
+    it('stops once a thumbnail is clicked', () => {
+      show('portfolio-website-v1');
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Show screenshot 2' })
+      );
+      tick();
+      tick();
+      expect(pressed()).toEqual(['false', 'true', 'false']);
+    });
+
+    it('stays still for a reader who asks for reduced motion', () => {
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn(() => ({ matches: true }))
+      );
+      show('portfolio-website-v1');
+      tick();
+      expect(pressed()).toEqual(['true', 'false', 'false']);
+    });
+
+    it('rotates when the reader has not asked for reduced motion', () => {
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn(() => ({ matches: false }))
+      );
+      show('portfolio-website-v1');
+      tick();
+      expect(pressed()).toEqual(['false', 'true', 'false']);
+    });
   });
 });

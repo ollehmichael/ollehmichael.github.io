@@ -21,6 +21,7 @@ function rowOf(
     image: null,
     icon: 'work',
     caseStudy: false,
+    liveProduct: false,
   };
 }
 

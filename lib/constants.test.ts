@@ -54,7 +54,12 @@ describe('DOMAIN_TECH_MAP', () => {
     expect(without.map((tech) => tech.name).sort()).toEqual([
       'LayerZero Protocol',
       'MCP',
+      'Qoder',
+      'SQLite',
       'Shippo',
+      'Terraform',
+      'Vitest',
+      'WhatsApp Cloud API',
       'pptxgenjs',
     ]);
   });

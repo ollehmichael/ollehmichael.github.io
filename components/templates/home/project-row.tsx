@@ -36,6 +36,13 @@ export default function ProjectRow({ row }: ProjectRowProps) {
           >
             {'↗'}
           </span>
+          {row.liveProduct && (
+            <CaseStudyBadge
+              label="Live product"
+              tone="live"
+              className="ml-2 align-[2px]"
+            />
+          )}
           {row.caseStudy && <CaseStudyBadge className="ml-2 align-[2px]" />}
         </span>
         <span className="line-clamp-2 text-[14.5px]">{row.line}</span>

@@ -27,7 +27,7 @@ describe('CareerTimeline', () => {
     expect(list(container, 'full')).not.toBeVisible();
     expect(screen.getAllByRole('group')).toHaveLength(5);
     expect(
-      within(screen.getAllByRole('group')[0]).getByText('Pocket Chiro', {
+      within(screen.getAllByRole('group')[0]).getByText('Knowbi', {
         selector: 'b',
       })
     ).toBeInTheDocument();
@@ -43,10 +43,10 @@ describe('CareerTimeline', () => {
 
     await user.click(screen.getByRole('button', { name: SHOW_ALL }));
 
-    expect(TOTAL).toBe(12);
+    expect(TOTAL).toBe(11);
     expect(list(container, 'full')).toBeVisible();
     expect(list(container, 'compact')).not.toBeVisible();
-    expect(screen.getAllByRole('group')).toHaveLength(12);
+    expect(screen.getAllByRole('group')).toHaveLength(11);
     expect(scrollIntoView).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: 'Show fewer' }));

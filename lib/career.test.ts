@@ -18,8 +18,7 @@ afterEach(() => {
 describe('timelineEvents', () => {
   it('lists every role but HK Developer Network, newest start first, then by company', () => {
     expect(full.map((e) => e.role.short)).toEqual([
-      'Pocket Chiro',
-      'Influencer Marketplace',
+      'Knowbi',
       'Ecomportal',
       'PALO IT',
       'Cover Finance',
@@ -35,7 +34,7 @@ describe('timelineEvents', () => {
 
   it('keeps only the five notable roles when compact', () => {
     expect(compact.map((e) => [e.role.short, e.role.position])).toEqual([
-      ['Pocket Chiro', 'Full Stack Developer'],
+      ['Knowbi', 'Full Stack Developer'],
       ['PALO IT', 'Software Engineer / Tech Consultant'],
       ['Freelance', 'Full Stack Developer'],
       ['Dayta AI', 'Junior Software Developer'],
@@ -59,7 +58,6 @@ describe('timelineEvents', () => {
   it('badges a year only where it changes', () => {
     expect(full.map((e) => e.yearBadge)).toEqual([
       '2025',
-      null,
       '2024',
       '2022',
       null,

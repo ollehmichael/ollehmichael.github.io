@@ -38,6 +38,12 @@ describe('FactsColumn', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('marks a live product, and no case-study badge', () => {
+    renderColumn('pocket-chiro');
+    expect(screen.getByText('Live product')).toBeInTheDocument();
+    expect(screen.queryByText('Case study')).not.toBeInTheDocument();
+  });
+
   it('shows a case study with its badge and figures instead of results', () => {
     renderColumn('supply-chain-management');
     expect(screen.getByText('Case study')).toBeInTheDocument();

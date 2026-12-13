@@ -17,20 +17,21 @@ import { techStack } from './techStack';
 describe('data layer, integrated', () => {
   const rows = portfolioRows();
 
-  it('lists the 28 shown projects, case studies first, every line plain text', () => {
-    expect(rows).toHaveLength(28);
-    expect(rows.slice(0, 3).map((r) => r.id)).toEqual([
+  it('lists the 33 shown projects, the live product and case studies first, every line plain text', () => {
+    expect(rows).toHaveLength(33);
+    expect(rows.slice(0, 4).map((r) => r.id)).toEqual([
+      'pocket-chiro',
       'digital-signage',
       'oocl-gen-e2-enablement',
       'supply-chain-management',
     ]);
-    expect(rows[0].line).toBe(caseStudy('digital-signage')?.claim);
+    expect(rows[1].line).toBe(caseStudy('digital-signage')?.claim);
     for (const row of rows) {
       expect(row.line.length).toBeGreaterThan(0);
       expect(row.line).not.toMatch(/\{[^}]*\|[^}]*\}|\]\(/);
       expect(row.tags.length).toBeLessThanOrEqual(4);
     }
-    expect(kindCounts()).toEqual({ all: 28, work: 17, personal: 11 });
+    expect(kindCounts()).toEqual({ all: 33, work: 20, personal: 13 });
     expect(usedKeywords().length).toBeGreaterThan(0);
   });
 
@@ -68,6 +69,6 @@ describe('data layer, integrated', () => {
     expect(labels[0]).toBe('Web');
     expect(labels).toContain('Cloud');
     expect(timelineEvents('compact')).toHaveLength(5);
-    expect(timelineEvents('full')).toHaveLength(12);
+    expect(timelineEvents('full')).toHaveLength(11);
   });
 });

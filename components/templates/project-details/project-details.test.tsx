@@ -54,9 +54,9 @@ describe('ProjectDetailsView', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
-  it('shows no gallery for held-back screenshots', () => {
+  it('shows no gallery when a project has no screenshots to show', () => {
     const project = show('digital-signage');
-    expect(project.images.length).toBeGreaterThan(0);
+    expect(project.images).toEqual([]);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 

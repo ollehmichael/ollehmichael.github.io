@@ -9,9 +9,9 @@ import ProjectPage, {
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
 
 describe('project route', () => {
-  it('builds one page per shown project, 28, and none for the empty or hidden ones', () => {
+  it('builds one page per shown project, 33, and none for the empty or hidden ones', () => {
     const ids = generateStaticParams().map((p) => p.id);
-    expect(ids).toHaveLength(28);
+    expect(ids).toHaveLength(33);
     expect(ids).not.toContain('lnl-ai-powered-delivery');
     expect(ids).not.toContain('nomsnacks');
     expect(dynamicParams).toBe(false);
@@ -21,7 +21,7 @@ describe('project route', () => {
     expect(await generateMetadata(params('digital-signage'))).toEqual({
       title: 'Travel information system',
       description:
-        "Built a public transport operator's travel information system, alone and end to end.",
+        "Built the travel information system for one of Hong Kong's busiest stations, alone and end to end.",
     });
     expect(await generateMetadata(params('nope'))).toEqual({});
   });

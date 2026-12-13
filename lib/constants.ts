@@ -126,6 +126,7 @@ export const TECHNOLOGIES = {
   KAKAO_AUTH: 'Kakao Auth',
   APPLE_AUTH: 'Apple Auth',
   PRISMA: 'Prisma',
+  WHATSAPP_CLOUD_API: 'WhatsApp Business Cloud API',
 
   // Data
   SNOWFLAKE: 'Snowflake',
@@ -136,6 +137,7 @@ export const TECHNOLOGIES = {
   IPFS: 'IPFS',
   STRAPI: 'Strapi',
   MONGODB: 'MongoDB',
+  SQLITE: 'SQLite',
 
   // Blockchain
   SOLIDITY: 'Solidity',
@@ -159,6 +161,7 @@ export const TECHNOLOGIES = {
   GOOGLE_ANALYTICS: 'Google Analytics',
   GOOGLE_TAG_MANAGER: 'Google Tag Manager',
   GITHUB_ACTIONS: 'GitHub Actions',
+  TERRAFORM: 'Terraform',
   SANITY: 'Sanity',
   STRIPE: 'Stripe',
   SHOPIFY_STOREFRONT_API: 'Shopify Storefront API',
@@ -191,6 +194,8 @@ export const TECHNOLOGIES = {
   PPTXGENJS: 'pptxgenjs',
   CLAUDE_CODE: 'Claude Code',
   MCP: 'MCP',
+  QODER: 'Qoder',
+  VITEST: 'Vitest',
 
   // Blockchain (additional)
   LAYERZERO: 'LayerZero Protocol',
@@ -242,6 +247,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'Radix UI',
         imagePath: RadixUILogo,
       },
+      { key: TECHNOLOGIES.VITEST, name: 'Vitest', imagePath: null },
     ],
   },
   {
@@ -315,6 +321,11 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'RabbitMQ',
         imagePath: RabbitMQLogo,
       },
+      {
+        key: TECHNOLOGIES.WHATSAPP_CLOUD_API,
+        name: 'WhatsApp Cloud API',
+        imagePath: null,
+      },
     ],
   },
   {
@@ -336,6 +347,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
       { key: TECHNOLOGIES.IPFS, name: 'IPFS', imagePath: IPFSLogo },
       { key: TECHNOLOGIES.STRAPI, name: 'Strapi', imagePath: StrapiCMSLogo },
       { key: TECHNOLOGIES.MONGODB, name: 'MongoDB', imagePath: MongoDBLogo },
+      { key: TECHNOLOGIES.SQLITE, name: 'SQLite', imagePath: null },
     ],
   },
   {
@@ -451,6 +463,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'Shippo',
         imagePath: null,
       },
+      { key: TECHNOLOGIES.TERRAFORM, name: 'Terraform', imagePath: null },
     ],
   },
   {
@@ -522,6 +535,7 @@ export const DOMAIN_TECH_MAP: DomainTechMap[] = [
         name: 'MCP',
         imagePath: null,
       },
+      { key: TECHNOLOGIES.QODER, name: 'Qoder', imagePath: null },
     ],
   },
 ];

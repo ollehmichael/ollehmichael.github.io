@@ -66,6 +66,13 @@ export default function FactsColumn({ project }: FactsColumnProps) {
       <h1 className="text-ink mt-[26px] text-[clamp(26px,2.3vw,31px)] leading-[1.14] font-bold tracking-[-0.03em]">
         {facts.title}
       </h1>
+      {facts.liveProduct && (
+        <CaseStudyBadge
+          label="Live product"
+          tone="live"
+          className="mt-3 py-px"
+        />
+      )}
       {study && <CaseStudyBadge className="mt-3 py-px" />}
       <p className="mt-3 text-[15px] leading-[1.55]">{facts.line}</p>
       {related && (

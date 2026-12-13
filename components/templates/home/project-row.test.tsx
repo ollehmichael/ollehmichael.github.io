@@ -15,6 +15,7 @@ const row: PortfolioRow = {
   image: null,
   icon: 'anchor',
   caseStudy: false,
+  liveProduct: false,
 };
 
 describe('ProjectRow', () => {
@@ -54,6 +55,12 @@ describe('ProjectRow', () => {
     );
     expect(container.querySelector('[data-icon]')).toBeNull();
     expect(screen.getByText('Case study')).toBeInTheDocument();
+  });
+
+  it('marks a live product', () => {
+    render(<ProjectRow row={{ ...row, liveProduct: true }} />);
+    expect(screen.getByText('Live product')).toBeInTheDocument();
+    expect(screen.queryByText('Case study')).not.toBeInTheDocument();
   });
 
   it('leaves the year out when the project is undated', () => {

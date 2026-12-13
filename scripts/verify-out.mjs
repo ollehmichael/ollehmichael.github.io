@@ -5,8 +5,8 @@
  *  - every page has a <title> that follows the site rule ("Michael Han" on the home page,
  *    "<page> · Michael Han" everywhere else);
  *  - the /projects and /career stubs refresh to the home page sections;
- *  - no placeholder or retired text ships ("TBC", "held back", "Champion"), in the pages or in the
- *    scripts and data payloads the browser downloads.
+ *  - no placeholder or retired text ships ("TBC", "held back", "Champion"), and no masked client
+ *    name, in the pages or in the scripts and data payloads the browser downloads.
  *
  * Usage: node scripts/verify-out.mjs [outDir]     exits 1 on any failure
  *        node scripts/verify-out.mjs --self-test  plants a broken link and must catch it
@@ -20,6 +20,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +33,25 @@ const FORBIDDEN = [
   'Champion',
   'lnl-ai-powered-delivery',
   'nomsnacks',
+  'influencer-marketplace',
 ];
+// Clients the site describes without naming, as the SHA-256 of each exact word, so this public file
+// does not name them either.
+const MASKED = new Set([
+  'cb84cbce65d07c4209c4611c28abe643dd44bf9ce00d9d1a093fa8a7370f25ac',
+  '0d14e84ed191cf71fc13ef7d6086c15950233d3693fa156698cbe41f16ce14bc',
+  'b46bcc668e54b0de157bb802967a269b5372c6d29174fc74915fca3afcb15ed4',
+  '3df0297f48314c3f5f88e44847b9aa1bc25e16f4b49535a050122a1f8a92531c',
+]);
+
+/** Whether the text holds a whole word whose SHA-256 is in the masked set. */
+export function hasMaskedWord(text, masked = MASKED) {
+  for (const word of new Set(text.match(/[A-Za-z]+/g) ?? [])) {
+    if (masked.has(createHash('sha256').update(word).digest('hex')))
+      return true;
+  }
+  return false;
+}
 const STUBS = { 'projects.html': '/#portfolio', 'career.html': '/#career' };
 
 /** Every file under dir with one of the extensions, as paths relative to it. */
@@ -68,7 +87,7 @@ export function resolves(outDir, fromPage, url) {
 const isExternal = (url) => /^(?:[a-z]+:|\/\/)/i.test(url);
 
 /** The checks over one export; returns the failures and what was counted. */
-export function verifyOut(outDir) {
+export function verifyOut(outDir, masked = MASKED) {
   const failures = [];
   const counts = { pages: 0, links: 0, images: 0, projectPages: 0 };
   const seenTitles = new Map();
@@ -111,6 +130,8 @@ export function verifyOut(outDir) {
     for (const word of FORBIDDEN) {
       if (text.includes(word)) failures.push(`${page}: contains "${word}"`);
     }
+    if (hasMaskedWord(text, masked))
+      failures.push(`${page}: contains a masked client name`);
 
     if (page in STUBS) {
       const refresh = html.match(
@@ -125,6 +146,8 @@ export function verifyOut(outDir) {
     for (const word of FORBIDDEN) {
       if (text.includes(word)) failures.push(`${payload}: contains "${word}"`);
     }
+    if (hasMaskedWord(text, masked))
+      failures.push(`${payload}: contains a masked client name`);
   }
   for (const stub of Object.keys(STUBS)) {
     if (!resolves(outDir, '', `/${stub}`)) failures.push(`${stub}: missing`);

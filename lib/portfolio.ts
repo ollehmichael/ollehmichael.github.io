@@ -23,17 +23,21 @@ import type { StaticImageData } from 'next/image';
 const SHORT_TITLE: Record<string, string> = {
   'oocl-gen-e2-enablement': 'AI-first delivery at OOCL',
   'oocl-gen-e2-scaling': 'Firm-wide Gen-e2 scaling at OOCL',
+  'oocl-duo-harness': 'Duo Harness at OOCL',
+  'clp-ai-sdlc-harness-validation': 'AI SDLC harness validation at CLP',
+  'luxury-whatsapp-integration-poc': 'WhatsApp for luxury clienteling',
   'digital-signage': 'Travel information system',
   'lnl-ai-powered-delivery': 'Lunch & Learn: a product built only with AI',
   // Cut at the dash, both would read "My Own Portfolio Website".
   'portfolio-website-v1': 'My Own Portfolio Website v1',
   'portfolio-website-v2': 'My Own Portfolio Website v2',
+  'portfolio-website-v3': 'My Own Portfolio Website v3',
 };
 
 /** One-line summaries for projects that were featured before the cut to three case studies. */
 const ARCHIVE_SUMMARY: Record<string, string> = {
   'oocl-gen-e2-scaling':
-    'Two workshop modules, for technical and non-technical teams.',
+    'Three waves with three OOCL teams, and an Entry and an Advanced workshop track.',
   'gen-e2-vscode-extension':
     "Puts the method inside the developer's editor, set up on install.",
   'renewable-energy-trading':
@@ -116,10 +120,14 @@ const DOMAIN_ICONS: [Domain, IconName][] = [
 ];
 
 /** Id prefixes whose screenshots show a client's branding while the text anonymises it. */
-const HELD_IMAGES = [
-  'vip-loyalty',
-  'renewable-energy-trading',
-  'digital-signage',
+const HELD_IMAGES = ['vip-loyalty', 'digital-signage'];
+
+/** Projects whose images are diagrams or text-heavy captures: their row keeps its icon, since text turns to mush at thumbnail size. */
+const ICON_ROWS = [
+  'clp-ai-sdlc-harness-validation',
+  'oocl-duo-harness',
+  'oocl-gen-e2-scaling',
+  'portfolio-website-v3',
 ];
 
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
@@ -127,7 +135,13 @@ const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const SUMMARY_LIMIT = 200;
 
 /** Projects kept off the site although they have a write-up (NomSnacks: its owners take it on themselves first). */
-export const HIDDEN_PROJECTS: readonly string[] = ['nomsnacks'];
+export const HIDDEN_PROJECTS: readonly string[] = [
+  'nomsnacks',
+  'influencer-marketplace',
+];
+
+/** Products people can use today: pinned above the case studies, marked "Live product". */
+export const LIVE_PRODUCTS: readonly string[] = ['pocket-chiro'];
 
 /** A project ships only when it has a write-up: a story, lessons or results. */
 export function hasWriteUp(project: Project): boolean {
@@ -230,14 +244,15 @@ function isHeld(project: Project): boolean {
   return HELD_IMAGES.some((prefix) => project.id.startsWith(prefix));
 }
 
-/** The case studies in PINNED order, then everything else newest first. */
+/** The live products, then the case studies in PINNED order, then everything else newest first. */
 function orderedProjects(): Project[] {
   const shown = visibleProjects();
-  const pinned = PINNED.flatMap((id) =>
+  const top = [...LIVE_PRODUCTS, ...PINNED];
+  const pinned = top.flatMap((id) =>
     shown.filter((project) => project.id === id)
   );
   const rest = shown
-    .filter((project) => !PINNED.includes(project.id))
+    .filter((project) => !top.includes(project.id))
     .sort((a, b) => dateKey(b.date) - dateKey(a.date));
   return [...pinned, ...rest];
 }
@@ -253,9 +268,12 @@ function rowOf(project: Project): PortfolioRow {
     org: orgOf(project),
     year: /\d{4}/.exec(project.date)?.[0] ?? null,
     kind: projectKind(project),
-    image: galleryImages(project)[0] ?? null,
+    image: ICON_ROWS.includes(project.id)
+      ? null
+      : (galleryImages(project)[0] ?? null),
     icon: iconOf(project),
     caseStudy: PINNED.includes(project.id),
+    liveProduct: LIVE_PRODUCTS.includes(project.id),
   };
 }
 
@@ -277,9 +295,10 @@ export interface PortfolioRow {
   image: StaticImageData | null;
   icon: IconName;
   caseStudy: boolean;
+  liveProduct: boolean;
 }
 
-/** The three case studies first, then newest first, undated last. */
+/** The live products, then the three case studies, then newest first, undated last. */
 export function portfolioRows(): PortfolioRow[] {
   return orderedProjects().map(rowOf);
 }
@@ -304,6 +323,7 @@ export interface ProjectFacts {
   /** Description, else archive summary, else the row line. */
   line: string;
   caseStudy: boolean;
+  liveProduct: boolean;
   org: string;
   role: string | null;
   date: string | null;
@@ -324,6 +344,7 @@ export function projectFacts(project: Project): ProjectFacts {
     title: project.title,
     line: plainText(project.description) || lineOf(project),
     caseStudy: PINNED.includes(project.id),
+    liveProduct: LIVE_PRODUCTS.includes(project.id),
     org: own ? 'Own project' : employer || orgOf(project),
     role: own ? null : position || null,
     date: project.date || null,

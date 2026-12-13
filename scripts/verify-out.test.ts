@@ -1,8 +1,9 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { resolves, selfTest, verifyOut } from './verify-out.mjs';
+import { hasMaskedWord, resolves, selfTest, verifyOut } from './verify-out.mjs';
 
 const dirs: string[] = [];
 function site(files: Record<string, string>): string {
@@ -62,6 +63,23 @@ describe('verifyOut', () => {
         'career.html: missing',
       ])
     );
+  });
+
+  it('flags a masked client name by its hash, in pages and payloads, as a whole word', () => {
+    const decoy = new Set([createHash('sha256').update('Acme').digest('hex')]);
+    const dir = site({
+      ...good,
+      'projects/a.html':
+        '<title>A · Michael Han</title><p>Built for Acme, not Acmeish.</p>',
+      '_next/chunk.js': 'const client = "Acme";',
+      '_next/other.js': 'const near = "Acmeish";',
+    });
+    expect(verifyOut(dir, decoy).failures).toEqual([
+      'projects/a.html: contains a masked client name',
+      '_next/chunk.js: contains a masked client name',
+    ]);
+    expect(verifyOut(site(good)).failures).toEqual([]);
+    expect(hasMaskedWord('')).toBe(false);
   });
 
   it('reports a missing export instead of crashing', () => {

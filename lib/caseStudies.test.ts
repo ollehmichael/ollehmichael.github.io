@@ -45,7 +45,7 @@ describe('CASE_STUDIES', () => {
       ['5+', 'disciplines'],
       ['100%', 'test coverage'],
       ['2', 'workshop modules'],
-      ['9.31/10', 'rating'],
+      ['9.5/10', 'rating'],
       ['2', 'weeks left'],
       ['2×', 'velocity'],
       ['50%', 'reduction'],

@@ -86,7 +86,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'digital-signage',
     short: 'Travel information signage',
     claim:
-      "Built a public transport operator's travel information system, alone and end to end.",
+      "Built the travel information system for one of Hong Kong's busiest stations, alone and end to end.",
     figures: [
       {
         value: '250%',
@@ -174,9 +174,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         line: 'for technical and non-technical teams',
       },
       {
-        value: '9.31/10',
+        value: '9.5/10',
         word: 'rating',
-        line: 'average across every session',
+        line: 'across the scaling workshops',
       },
     ],
     related: 'oocl-gen-e2-scaling',

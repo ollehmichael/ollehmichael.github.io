@@ -25,6 +25,11 @@ export const CareerTimeline: CareerItem[] = [
     description:
       'This is where I currently am, and where I developed my deep expertise in software engineering. Most importantly, this is where I learned "how" to be an effective teammate - not only be a teammate you want to have on your team, but also a teammate that makes the team better.',
     projectIds: [
+      'luxury-whatsapp-integration-poc',
+      'clp-ai-sdlc-harness-validation',
+      'oocl-duo-harness',
+      'oocl-gen-e2-scaling',
+      'oocl-gen-e2-enablement',
       'digital-signage',
       'supply-chain-management',
       'renewable-energy-trading',
@@ -40,25 +45,13 @@ export const CareerTimeline: CareerItem[] = [
     startDate: 'Oct 2025',
     endDate: null,
     position: 'Full Stack Developer',
-    company: 'Pocket Chiro (Self-Employed)',
+    company: 'Knowbi (Self-Employed)',
     companyLink: null,
     highlightLinks: [],
     logo: null,
     description:
-      'One of my closest friends is a chiropractor, and he was telling me about how difficult his patients find it to stay consistent with a given rehab / recovery program, especially when they have to do it on their own time. So we decided to build a mobile app that allows those who need posture or mobility improvements to easily access personalized programs and track their progress over time, all while being able to talk to our Chiro AI.',
+      'One of my closest friends is a chiropractor, and he was telling me about how difficult his patients find it to stay consistent with a given rehab / recovery program, especially when they have to do it on their own time. So we built a mobile app for it, and after a pivot in 2026 it became Knowbi: a daily stretching app where you press one button and get a set of movements made for you that day.',
     projectIds: ['pocket-chiro'],
-  },
-  {
-    startDate: 'Aug 2025',
-    endDate: null,
-    position: 'Full Stack Developer',
-    company: 'Influencer Marketplace (Self-Employed)',
-    companyLink: null,
-    highlightLinks: [],
-    logo: null,
-    description:
-      'I recognized a common challenge among early-stage content creators: the difficulty in fully investing their time and effort into creating content because they were struggling to juggle a full-time job as well as creating content. To address this, I decided to build a platform that connects these creators with brands looking for authentic promotion, allowing creators to monetize their influence and focus more on content creation.',
-    projectIds: ['influencer-marketplace'],
   },
   {
     startDate: 'Feb 2025',

@@ -1,18 +1,19 @@
 import PortfolioList from '@/components/templates/home/portfolio-list';
 import { PINNED } from '@/lib/caseStudies';
-import { kindCounts, usedKeywords } from '@/lib/portfolio';
+import { kindCounts, LIVE_PRODUCTS, usedKeywords } from '@/lib/portfolio';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 describe('PortfolioList', () => {
-  it('renders every project, case studies first', () => {
+  it('renders every project, the live product and case studies first', () => {
     render(<PortfolioList />);
 
     const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(28);
+    expect(links).toHaveLength(33);
+    const top = [...LIVE_PRODUCTS, ...PINNED];
     expect(
-      links.slice(0, PINNED.length).map((link) => link.getAttribute('href'))
-    ).toEqual(PINNED.map((id) => `/projects/${id}`));
+      links.slice(0, top.length).map((link) => link.getAttribute('href'))
+    ).toEqual(top.map((id) => `/projects/${id}`));
   });
 
   it('gives the filter the real counts and keywords', () => {

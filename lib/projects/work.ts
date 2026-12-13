@@ -1,24 +1,11 @@
+import ClpHarnessValidationFlow from '@/public/projects/clp-ai-sdlc-harness-validation-flow.png';
+import OoclDuoHarnessFlow from '@/public/projects/oocl-duo-harness-flow.png';
+import OoclGenE2ScalingWaves from '@/public/projects/oocl-gen-e2-scaling-waves.png';
 import AircraftComponentManagementHome from '@/public/projects/aircraft-component-management-home.png';
 import CyclopsDashboardAd from '@/public/projects/cyclops-dashboard.png';
-import DigitalSignageCMS from '@/public/projects/digital-signage-cms.png';
-import DigitalSignageExitboardMultiple from '@/public/projects/digital-signage-exitboard-multiple.png';
-import DigitalSignageExitboardSingle from '@/public/projects/digital-signage-exitboard-single.png';
-import DigitalSignageNavappDetails from '@/public/projects/digital-signage-navapp-details.png';
-import DigitalSignageNavapp from '@/public/projects/digital-signage-navapp.png';
-import DigitalSignageStreetmap from '@/public/projects/digital-signage-streetmap.png';
 import ImpactTrackerSlide from '@/public/projects/impact-tracker-slide.png';
-import RenewableEnergyTradingDashboard from '@/public/projects/renewable-energy-trading-dashboard.png';
 import RenewableEnergyTradingInventory from '@/public/projects/renewable-energy-trading-inventory.png';
-import RenewableEnergyTradingNewDevice from '@/public/projects/renewable-energy-trading-new-device.png';
 import RenewableEnergyTradingWeChatDashboard from '@/public/projects/renewable-energy-trading-wechat-dashboard.png';
-import RenewableEnergyTradingWeChatLogin from '@/public/projects/renewable-energy-trading-wechat-login.png';
-import RenewableEnergyTradingWeChatTradeDetails from '@/public/projects/renewable-energy-trading-wechat-trade-details.png';
-import VipLoyaltySlide1 from '@/public/projects/vip-loyalty-slide-1.png';
-import VipLoyaltySlide2 from '@/public/projects/vip-loyalty-slide-2.png';
-import VipLoyaltySlide3 from '@/public/projects/vip-loyalty-slide-3.png';
-import VipLoyaltySlide4 from '@/public/projects/vip-loyalty-slide-4.png';
-import VipLoyaltySlide5 from '@/public/projects/vip-loyalty-slide-5.png';
-import VipLoyaltySlide6 from '@/public/projects/vip-loyalty-slide-6.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -36,7 +23,7 @@ export const WorkProjects: Project[] = [
     lessons: [
       '# {Takeaway #1:|text-xl font-semibold} 🤖 Requirements extraction can be automated',
       'Most freelance projects start with weeks of back-and-forth before a single line of code is written. By automating the extraction of requirements from their existing platform, we skipped that entirely.',
-      '{Structure the discovery process as an engineering problem|font-semibold text-success}, not a consultation process. The output is faster, more accurate, and less dependent on the client\'s ability to articulate what they already have.',
+      "{Structure the discovery process as an engineering problem|font-semibold text-success}, not a consultation process. The output is faster, more accurate, and less dependent on the client's ability to articulate what they already have.",
     ],
     achievements: [
       '✅ Built fully automated requirements extraction pipeline from existing Squarespace platform',
@@ -73,8 +60,9 @@ export const WorkProjects: Project[] = [
     title: 'Travel Information Digital Signage Ecosystem',
     description: '',
     fullDescription: [
-      'This was an extremely exciting opportunity to work with a major public transport operator to revolutionize how travelers access information on-the-go.',
+      'This was an extremely exciting opportunity to work with {a major Hong Kong public transport operator|font-semibold text-primary}, whose network carries millions of passengers every day, to revolutionize how travelers access information on-the-go.',
       'I single-handedly developed and deployed a comprehensive digital signage ecosystem, including street-level wayfinding maps, multiple exit boards for train stations, a webapp to search for points of interest, and a backend as well as a CMS for easy data management for the internal staff.',
+      "It went live at {one of the city's most congested interchange stations|font-semibold text-primary}, where four railway lines meet, on screens that never switch off.",
     ],
     lessons: [
       '# {Takeaway #1:|text-xl font-semibold} 💻 Vibe Coding Works!',
@@ -93,14 +81,7 @@ export const WorkProjects: Project[] = [
       '✅ Delivered {250% more scope|font-semibold text-success} than originally planned within the same timeline',
       '✅ Reduced {HKD7000+ monthly cost|font-semibold text-success} along with eliminating {90% of data inconsistencies|font-semibold text-success} across multiple services',
     ],
-    images: [
-      DigitalSignageStreetmap,
-      DigitalSignageExitboardSingle,
-      DigitalSignageExitboardMultiple,
-      DigitalSignageCMS,
-      DigitalSignageNavapp,
-      DigitalSignageNavappDetails,
-    ],
+    images: [],
     date: 'Oct 2025',
     domains: [
       DOMAINS.WEB,
@@ -190,17 +171,13 @@ export const WorkProjects: Project[] = [
     id: 'renewable-energy-trading',
     title: 'Renewable Energy Trading Platform',
     description:
-      'Developed platform and admin panel for a global environmental trading firm to provide credit traders an efficient end-to-end process from onboarding clients to performing sales activities',
+      'Developed platform and admin panel for ACT Group, a global environmental trading firm, to provide credit traders an efficient end-to-end process from onboarding clients to performing sales activities',
     fullDescription: [
-      "Five separate services. Five different workflows. One frustrated trading team. For a global environmental trading firm, we consolidated the chaos into a unified platform that actually made sense. Credit traders got an end-to-end system—from onboarding new clients to closing sales—all in one place. But we didn't stop there. A WeChat Mini Program opened a new channel, giving 70%+ of customers instant access to their account highlights without the full platform complexity. Built on a monorepo with Atomic Design and secured with Microsoft Entra ID SSO, the platform balanced power with accessibility.",
+      "Five separate services. Five different workflows. One frustrated trading team. For ACT Group, a global environmental trading firm, we consolidated the chaos into a unified platform that actually made sense. Credit traders got an end-to-end system—from onboarding new clients to closing sales—all in one place. But we didn't stop there. A WeChat Mini Program opened a new channel, giving 70%+ of customers instant access to their account highlights without the full platform complexity. Built on a monorepo with Atomic Design and secured with Microsoft Entra ID SSO, the platform balanced power with accessibility.",
     ],
     images: [
-      RenewableEnergyTradingDashboard,
-      RenewableEnergyTradingNewDevice,
       RenewableEnergyTradingInventory,
-      RenewableEnergyTradingWeChatLogin,
       RenewableEnergyTradingWeChatDashboard,
-      RenewableEnergyTradingWeChatTradeDetails,
     ],
     date: 'Mar 2025',
     domains: [
@@ -251,14 +228,7 @@ export const WorkProjects: Project[] = [
     fullDescription: [
       'Luxury customers expect perfection, and this VIP loyalty app had to deliver. Launched across 2 major regional markets on both Apple Store and Google Play Store, we improved the average monthly user count from 500+ to over 7000+, all seeking personalized rewards and exclusive experiences. Leading QA testing meant obsessing over every interaction on iOS and Android—no compromises, especially for a client operating at this large of a scale. Multiple dashboards tracked user activity and system health in real-time, catching issues before customers did. From pre-launch planning to post-release firefighting, the entire journey was a collaboration with Scrum Masters and Product Owners, ensuring every feature aligned with what truly mattered.',
     ],
-    images: [
-      VipLoyaltySlide1,
-      VipLoyaltySlide2,
-      VipLoyaltySlide3,
-      VipLoyaltySlide4,
-      VipLoyaltySlide5,
-      VipLoyaltySlide6,
-    ],
+    images: [],
     date: 'Jun 2024',
     domains: [DOMAINS.MOBILE, DOMAINS.CLOUD_INFRA, DOMAINS.DEVSECOPS],
     technologies: [
@@ -336,9 +306,9 @@ export const WorkProjects: Project[] = [
     id: 'data-visualization-dashboard',
     title: 'Data Pipeline and Visualization',
     description:
-      'Designed and deployed an automated ETL pipeline for a major global wine & spirits group, providing real-time business insights for sales managers',
+      'Designed and deployed an automated ETL pipeline for Pernod Ricard, a major global wine & spirits group, providing real-time business insights for sales managers',
     fullDescription: [
-      'Sales managers at a leading global wine and spirits brand were drowning in data but starving for insights. We built an automated ETL pipeline that transformed chaos into clarity. Real-time business intelligence became accessible at their fingertips, cutting processing time dramatically. The pipeline pulled data from Snowflake, Azure Data Lake, and Magento, then visualized it through Microsoft PowerBI dashboards that actually made sense. Behind the scenes, Azure Functions orchestrated the entire flow, and Agile under Scrum Principles kept the team moving fast.',
+      'Sales managers at Pernod Ricard, a leading global wine and spirits group, were drowning in data but starving for insights. We built an automated ETL pipeline that transformed chaos into clarity. Real-time business intelligence became accessible at their fingertips, cutting processing time dramatically. The pipeline pulled data from Snowflake, Azure Data Lake, and Magento, then visualized it through Microsoft PowerBI dashboards that actually made sense. Behind the scenes, Azure Functions orchestrated the entire flow, and Agile under Scrum Principles kept the team moving fast.',
     ],
     images: [],
     date: 'Jan 2023',
@@ -362,7 +332,7 @@ export const WorkProjects: Project[] = [
     achievements: [
       'Achieved >60% reduction in data processing time',
       'Enabled near real-time business insights for sales managers',
-      'Automated ETL pipeline for leading global wine & spirits brand',
+      'Automated ETL pipeline for Pernod Ricard',
     ],
     careerExperience: 'Software Engineer @PALO IT Hong Kong Limited',
   },
@@ -370,9 +340,9 @@ export const WorkProjects: Project[] = [
     id: 'aircraft-component-management',
     title: 'Aircraft Component Management System',
     description:
-      'Led frontend development of an award-winning platform for a specialized high-tech electronic component manufacturer, improving operational efficiency for international industrial operations',
+      'Led frontend development of an award-winning platform for Nicomatic, a specialized high-tech electronic component manufacturer, improving operational efficiency for international industrial operations',
     fullDescription: [
-      "An international industrial company needed precision—tracking aircraft components isn't something you can afford to get wrong. Leading the frontend development for this award-winning platform meant building interfaces that made complex component management feel effortless. Every maintenance schedule, every compliance requirement, every part in the supply chain needed to be tracked with absolute accuracy. Built with React.js, TypeScript, and Material UI, powered by Redux for state management, the platform transformed operational efficiency for a specialized high-tech electronic component manufacturer. Agile under Scrum Principles kept the development sharp and responsive.",
+      "Nicomatic, an international industrial company, needed precision—tracking aircraft components isn't something you can afford to get wrong. Leading the frontend development for this award-winning platform meant building interfaces that made complex component management feel effortless. Every maintenance schedule, every compliance requirement, every part in the supply chain needed to be tracked with absolute accuracy. Built with React.js, TypeScript, and Material UI, powered by Redux for state management, the platform transformed operational efficiency for a specialized high-tech electronic component manufacturer. Agile under Scrum Principles kept the development sharp and responsive.",
     ],
     images: [AircraftComponentManagementHome],
     date: '',
@@ -410,9 +380,9 @@ export const WorkProjects: Project[] = [
     description:
       'An innovative agile methodology framework combining entrepreneurial mindset with engineering excellence',
     fullDescription: [
-      '[Gen-e2 (Generative AI Enhanced Engineering)](https://www.palo-it.com/en/services/gen-e2) is PALO IT\'s flagship AI-first methodology — a complete reimagining of the product development lifecycle around AI orchestration, not just AI-assisted coding.',
-      'As the {Gen-e2 HK Champion|font-semibold}, I lead the methodology\'s R&D and adoption for the Hong Kong office. That means defining how AI agents are prompted, reviewed, and integrated into the full development lifecycle — and translating those learnings into reusable frameworks that other engineers can pick up and run with.',
-      'Beyond internal R&D, I\'ve facilitated {5+ client-facing workshops|font-semibold text-success} averaging {9.78/10 satisfaction|font-semibold text-success} with an 80% conversion rate to active pilot engagements. The methodology has since been adopted across multiple client projects and expanded into enterprise-scale enablement.',
+      "[Gen-e2 (Generative AI Enhanced Engineering)](https://www.palo-it.com/en/services/gen-e2) is PALO IT's flagship AI-first methodology — a complete reimagining of the product development lifecycle around AI orchestration, not just AI-assisted coding.",
+      "As the {Gen-e2 HK Champion|font-semibold}, I lead the methodology's R&D and adoption for the Hong Kong office. That means defining how AI agents are prompted, reviewed, and integrated into the full development lifecycle — and translating those learnings into reusable frameworks that other engineers can pick up and run with.",
+      "Beyond internal R&D, I've facilitated {5+ client-facing workshops|font-semibold text-success} averaging {9.78/10 satisfaction|font-semibold text-success} with an 80% conversion rate to active pilot engagements. The methodology has since been adopted across multiple client projects and expanded into enterprise-scale enablement.",
     ],
     images: [],
     date: 'Dec 2025',
@@ -427,9 +397,9 @@ export const WorkProjects: Project[] = [
     liveUrl: '',
     lessons: [
       '# {Takeaway #1:|text-xl font-semibold} 🏗️ Methodology compounds faster than individual skill',
-      'Training one person to be better is linear. Building a methodology that makes an entire team better is exponential. The most impactful thing I\'ve done at PALO IT is not the code I\'ve written — it\'s the frameworks I\'ve built that let others deliver at the same level.',
+      "Training one person to be better is linear. Building a methodology that makes an entire team better is exponential. The most impactful thing I've done at PALO IT is not the code I've written — it's the frameworks I've built that let others deliver at the same level.",
       '# {Takeaway #2:|text-xl font-semibold} 📢 Proof beats evangelism',
-      'Nobody truly believes in AI-enhanced development until they see it work on a real project under real constraints. Every workshop and pilot I\'ve run has been more convincing than any slide deck.',
+      "Nobody truly believes in AI-enhanced development until they see it work on a real project under real constraints. Every workshop and pilot I've run has been more convincing than any slide deck.",
       '{Show the work. Let the results do the talking.|font-semibold text-success}',
     ],
     achievements: [
@@ -660,8 +630,8 @@ export const WorkProjects: Project[] = [
     title: 'OOCL Gen-e2 Methodology Enablement',
     description: '',
     fullDescription: [
-      '{OOCL Gen-e2 Methodology Enablement|font-semibold} was a software engineering engagement with {Orient Overseas Container Line (OOCL)|font-semibold text-primary} — one of the world\'s largest container shipping companies. My role was to architect and build the technical infrastructure enabling Gen-e2 AI-first delivery within OOCL\'s engineering teams.',
-      'I designed and built an {LLM-powered context engineering pipeline|font-semibold text-primary} that converted OOCL\'s enterprise guidelines — spanning 5+ disciplines including architecture, security, QA, and delivery standards — into structured, AI-ready knowledge assets. This gave their AI agents consistent, reliable context to work from, reducing requirements misalignment and enabling standards enforcement across distributed development teams.',
+      "{OOCL Gen-e2 Methodology Enablement|font-semibold} was a software engineering engagement with {Orient Overseas Container Line (OOCL)|font-semibold text-primary} — one of the world's largest container shipping companies. My role was to architect and build the technical infrastructure enabling Gen-e2 AI-first delivery within OOCL's engineering teams.",
+      "I designed and built an {LLM-powered context engineering pipeline|font-semibold text-primary} that converted OOCL's enterprise guidelines — spanning 5+ disciplines including architecture, security, QA, and delivery standards — into structured, AI-ready knowledge assets. This gave their AI agents consistent, reliable context to work from, reducing requirements misalignment and enabling standards enforcement across distributed development teams.",
       'I also designed and implemented a {Multi-Agent Workflow Orchestration system|font-semibold text-primary} with a custom MCP server integration — accelerating delivery velocity, improving developer experience scores, and surfacing misaligned requirements before they reached development. All delivery was completed at {100% test coverage|font-semibold text-success} under enterprise security and compliance gates.',
     ],
     lessons: [
@@ -693,28 +663,36 @@ export const WorkProjects: Project[] = [
     title: 'OOCL — Firm-wide Gen-e2 Scaling',
     description: '',
     fullDescription: [
-      'Building on the success of the Gen-e2 Enablement engagement, I was tasked with scaling the Gen-e2 methodology {across OOCL\'s entire firm|font-semibold text-primary} — not just engineering teams, but non-technical teams as well. This required translating a technically complex AI-first delivery methodology into something accessible to everyone.',
-      'I designed two full workshop modules from scratch: {an entry-level module|font-semibold} for teams new to Gen-e2 and AI-augmented work, and {an advanced module|font-semibold} for teams ready to go deeper on orchestration and AI-driven delivery. I facilitated every session personally, adapting the material in real time to different audiences and knowledge levels.',
-      'The reception exceeded expectations — across all workshops I ran, I averaged a {9.31 out of 10|font-semibold text-success} satisfaction rating.',
+      'Building on the success of the Gen-e2 Enablement pilot, OOCL asked us to scale the Gen-e2 methodology {across the firm|font-semibold text-primary}. We ran it as {three 4-week waves|font-semibold}, each with two streams side by side: one English-speaking team and one Chinese-speaking team. I led the English stream in every wave, working with a different OOCL team each time.',
+      "At OOCL's request, I split PALO IT's one-size-fits-all workshop into {an Entry track and an Advanced track|font-semibold text-primary}, so that every team could start at its own level of AI maturity, and I wrote both, chapters and exercises. Every delivery showed me where people got stuck, and the exercises changed with it.",
+      "No two waves ended the same way. The first team {kept using the methodology after the engagement ended|font-semibold text-success}, adapted to their own way of working, and that is the outcome I am proudest of, because it outlived us. Where a team came in with open questions in its requirements, or with engineers early in their careers, a lot of our time went into software engineering fundamentals before methodology. By the third wave, I could read the first week's symptoms well enough to plan the failure modes out before they happened.",
+      'Across the scaling workshops, the teams rated them {9.5 out of 10|font-semibold text-success}.',
     ],
     lessons: [
-      '# {Takeaway #1:|text-xl font-semibold} Teaching a methodology forces you to understand it at a depth that pure delivery work doesn\'t',
-      'Teaching a methodology forces you to understand it at a depth that pure delivery work doesn\'t — designing these workshops sharpened my own mental model of Gen-e2 significantly.',
-      '# {Takeaway #2:|text-xl font-semibold} Non-technical audiences respond better to outcome-first framing than process-first',
-      'Non-technical audiences respond better to outcome-first framing than process-first — leading with \'here\'s what changes for you\' unlocks the conversation better than \'here\'s how it works\'.',
+      '# {Takeaway #1:|text-xl font-semibold} If the team is not ready to walk, they are not ready to learn to run',
+      "Requirement clarity and the mix of seniority on a team decided each wave's outcome more than the methodology did. The best workshop in the world can't make up for a backlog that isn't ready.",
+      '# {Takeaway #2:|text-xl font-semibold} Week 1 predicts Week 4',
+      'After three waves, the warning signs in the first week reliably told me how weeks three and four would go. So I started fixing them up front: a ready backlog, and instructions, prompts and skills complete by the end of week one, so that week two runs to plan.',
+      "# {Takeaway #3:|text-xl font-semibold} Teaching a methodology forces you to understand it at a depth that pure delivery work doesn't",
+      "Teaching a methodology forces you to understand it at a depth that pure delivery work doesn't — designing these workshops sharpened my own mental model of Gen-e2 significantly.",
+      '# {Takeaway #4:|text-xl font-semibold} Non-technical audiences respond better to outcome-first framing than process-first',
+      "Non-technical audiences respond better to outcome-first framing than process-first — leading with 'here's what changes for you' unlocks the conversation better than 'here's how it works'.",
     ],
     achievements: [
-      '✅ Designed {entry-level and advanced Gen-e2 workshop modules|font-semibold} for both technical and non-technical teams',
-      '✅ Facilitated all workshops personally, adapting delivery to diverse knowledge levels',
-      '✅ Achieved a {9.31/10 average satisfaction rating|font-semibold text-success} across all sessions',
+      '✅ Led the English stream across {three 4-week waves|font-semibold}, each with a different OOCL team',
+      '✅ Split the workshop into {Entry and Advanced tracks|font-semibold} and wrote both, chapters and exercises',
+      '✅ Trained {50 staff-level engineers and BAs|font-semibold text-success}',
+      '✅ Workshops rated {9.5/10|font-semibold text-success}',
+      "✅ The first wave's team {kept using the methodology|font-semibold text-success} after the engagement ended",
     ],
-    images: [],
-    date: 'May 2026',
+    images: [OoclGenE2ScalingWaves],
+    date: 'Apr 2026',
     domains: [DOMAINS.AI_POWERED, DOMAINS.TALKS_WORKSHOPS],
     technologies: [
       TECHNOLOGIES.GEN_E2_METHODOLOGY,
-      TECHNOLOGIES.FIGMA,
       TECHNOLOGIES.GITHUB_COPILOT,
+      TECHNOLOGIES.MCP,
+      TECHNOLOGIES.FIGMA,
     ],
     githubUrl: '',
     liveUrl: '',
@@ -725,18 +703,18 @@ export const WorkProjects: Project[] = [
     title: 'Gen-e2 SDLC Assistant — VS Code Extension',
     description: '',
     fullDescription: [
-      'The {Gen-e2 SDLC Assistant|font-semibold} is a full-stack {VS Code extension|font-semibold text-primary} that embeds Gen-e2 AI workflows directly into the developer\'s IDE. The goal: remove the context-switching penalty of AI-assisted delivery by bringing the entire Gen-e2 toolchain into the editor where developers already live.',
+      "The {Gen-e2 SDLC Assistant|font-semibold} is a full-stack {VS Code extension|font-semibold text-primary} that embeds Gen-e2 AI workflows directly into the developer's IDE. The goal: remove the context-switching penalty of AI-assisted delivery by bringing the entire Gen-e2 toolchain into the editor where developers already live.",
       'I built the extension using {TypeScript|font-semibold} for the extension host and {React + Tailwind|font-semibold} for the webview interface. Under the hood, it implements {Model Context Protocol (MCP) servers|font-semibold text-primary} to allow the extension to contextually interact with external tools, repositories, and project documentation for more accurate code generation and project planning.',
       'Key capabilities: {auto-configuration|font-semibold} of the Gen-e2 MCP server for GitHub Copilot Chat on first install; an {Implementation Planner|font-semibold} that generates actionable plans from issue specs; and a {multi-step workflow|font-semibold} for plan creation → review → execution with progress tracking.',
     ],
     lessons: [
       '# {Takeaway #1:|text-xl font-semibold} Building a developer tool taught me that adoption friction is the silent killer',
-      'Building a developer tool taught me that adoption friction is the silent killer — every extra step between \'want to use it\' and \'using it\' dramatically reduces uptake.',
+      "Building a developer tool taught me that adoption friction is the silent killer — every extra step between 'want to use it' and 'using it' dramatically reduces uptake.",
       '# {Takeaway #2:|text-xl font-semibold} MCP as an abstraction layer makes AI tools composable in a way that hard-coded integrations never could be',
       'MCP as an abstraction layer makes AI tools composable in a way that hard-coded integrations never could be.',
     ],
     achievements: [
-      '✅ Built a full-stack VS Code extension embedding {Gen-e2 AI workflows|font-semibold} directly in the developer\'s IDE',
+      "✅ Built a full-stack VS Code extension embedding {Gen-e2 AI workflows|font-semibold} directly in the developer's IDE",
       '✅ Implemented {MCP server integration|font-semibold} for contextual code generation and project planning',
       '✅ Auto-configures Gen-e2 for GitHub Copilot Chat on first install — {zero setup friction|font-semibold} for new users',
     ],
@@ -763,10 +741,10 @@ export const WorkProjects: Project[] = [
       'This fundamentally changed how PALO IT approaches the pre-commitment phase. From a project idea alone, we can now generate {multiple 90%-complete POCs|font-semibold text-primary} to show clients exactly what we can deliver — a genuine competitive edge at the RFP stage.',
     ],
     lessons: [
-      '# {Takeaway #1:|text-xl font-semibold} The hardest part of building an agentic system isn\'t the agents themselves',
-      'The hardest part of building an agentic system isn\'t the agents themselves — it\'s designing the context handoff between stages so each agent has exactly what it needs and nothing it doesn\'t.',
+      "# {Takeaway #1:|text-xl font-semibold} The hardest part of building an agentic system isn't the agents themselves",
+      "The hardest part of building an agentic system isn't the agents themselves — it's designing the context handoff between stages so each agent has exactly what it needs and nothing it doesn't.",
       '# {Takeaway #2:|text-xl font-semibold} AI-powered presales only works if the output is client-ready without human polish',
-      'AI-powered presales only works if the output is client-ready without human polish — that raised my bar for what \'done\' means in an agent pipeline significantly.',
+      "AI-powered presales only works if the output is client-ready without human polish — that raised my bar for what 'done' means in an agent pipeline significantly.",
     ],
     achievements: [
       '✅ Built a {30+ agent orchestration system|font-semibold} turning raw client artifacts into a complete BRD, user stories, effort estimates, and proposal deck in one command',
@@ -783,6 +761,101 @@ export const WorkProjects: Project[] = [
       TECHNOLOGIES.PYTHON,
       TECHNOLOGIES.SWIFT,
       TECHNOLOGIES.PPTXGENJS,
+    ],
+    githubUrl: '',
+    liveUrl: '',
+    careerExperience: 'Software Engineer @PALO IT Hong Kong Limited',
+  },
+  {
+    id: 'oocl-duo-harness',
+    title: 'OOCL — Duo Harness for GitHub Copilot and Qoder',
+    description:
+      'One harness for two AI coding tools: the GitHub Copilot one is edited by hand, and the Qoder one is generated from it.',
+    fullDescription: [
+      "By the end of the scaling engagement, one of OOCL's teams was working with two AI coding tools: {GitHub Copilot|font-semibold} and {Qoder|font-semibold}. Each one reads its own instruction format, so every agent, prompt and skill the team wrote would have had to be written twice, and the two copies would slowly drift apart.",
+      'So I built a {Duo Harness|font-semibold text-primary}: one repository that serves both tools. The Copilot harness stays the single source that people edit, and a small {Python transpiler with no third-party dependencies|font-semibold text-primary} generates the Qoder harness from it. It comes with four commands (sync, check, lint and analyze), so the team can regenerate the Qoder side, catch drift and keep both harnesses healthy on their own.',
+      'I spent {three days on site|font-semibold} with the team, coaching while they ran it in their own repositories and tools, and then handed the tool over to them.',
+    ],
+    lessons: [
+      '# {Takeaway #1:|text-xl font-semibold} One source of truth, generated everywhere else',
+      'Two hand-maintained copies of the same instructions never stay the same for long. Keeping one canonical harness and generating the other made the second tool cheap to support, and a check command makes drift visible instead of silent.',
+      '# {Takeaway #2:|text-xl font-semibold} Hand over the tool, not a dependency on me',
+      'The team runs the four commands themselves. A harness tool that only I could run would have left with me at the end of the engagement.',
+    ],
+    achievements: [
+      '✅ Built a {dependency-free Python transpiler|font-semibold} that generates a Qoder harness from the canonical GitHub Copilot one',
+      '✅ {Four commands|font-semibold} (sync, check, lint, analyze) for the team to maintain both harnesses',
+      '✅ Delivered on site in {3 days|font-semibold text-success} and handed over to the team',
+    ],
+    images: [OoclDuoHarnessFlow],
+    date: 'Sep 2026',
+    domains: [DOMAINS.AI_POWERED, DOMAINS.BACKEND],
+    technologies: [
+      TECHNOLOGIES.PYTHON,
+      TECHNOLOGIES.GITHUB_COPILOT,
+      TECHNOLOGIES.QODER,
+      TECHNOLOGIES.GEN_E2_METHODOLOGY,
+    ],
+    githubUrl: '',
+    liveUrl: '',
+    careerExperience: 'Software Engineer @PALO IT Hong Kong Limited',
+  },
+  {
+    id: 'clp-ai-sdlc-harness-validation',
+    title: 'CLP — AI SDLC Harness Validation',
+    description:
+      "Validated CLP's AI SDLC harness on real work: 9 interviews, 591 findings, 6 runs on 2 models.",
+    fullDescription: [
+      '{CLP|font-semibold text-primary}, one of the largest power companies in Asia, had built its own AI-powered software delivery process, an {AI SDLC harness|font-semibold}, for its Employee App. Our job was to validate it on real work and show where it should go next.',
+      'We started by listening. We ran {9 discovery interviews|font-semibold} with business analysts, developers, the product owner and the practice lead, and they turned into {591 findings|font-semibold}, each one traced back to its source. Then I inventoried the harness itself: {227 files|font-semibold} across seven locations, mapped to how a story actually moves from a business request to a pull request.',
+      "Then we put real work through it. One story ran through the harness {6 times on 2 different models|font-semibold}. The runs were scored against a {19-check adherence checklist|font-semibold} written from the harness's own instructions, so that we were judging the harness and not the model, and the scores fed a maturity rubric, before and after.",
+      'In the final week we built the first {three improvements|font-semibold text-primary} and evaluated them, and delivered a findings report and an improvement roadmap.',
+    ],
+    lessons: [
+      '# {Takeaway #1:|text-xl font-semibold} Measure the harness, not the model',
+      "When a run goes wrong, it is tempting to blame the model. Writing the checklist from the harness's own instructions, and running the same story on two models, separated what the harness asked for from what one model happened to do.",
+      '# {Takeaway #2:|text-xl font-semibold} Listen before you measure',
+      'The interviews told us where to look. Without them, we would have measured what was easy to measure instead of what the teams actually struggled with.',
+    ],
+    achievements: [
+      '✅ {9 discovery interviews|font-semibold} turned into {591 findings|font-semibold text-success}, each traced to its source',
+      '✅ Inventoried a {227-file|font-semibold} AI SDLC harness across 7 locations',
+      '✅ Validated it on real work: {6 runs on 2 models|font-semibold}, scored on a 19-check adherence checklist and a maturity rubric',
+      '✅ Built and evaluated the first {3 improvements|font-semibold text-success}, with a findings report and an improvement roadmap',
+    ],
+    images: [ClpHarnessValidationFlow],
+    date: 'Oct 2026',
+    domains: [DOMAINS.AI_POWERED, DOMAINS.DEVSECOPS],
+    technologies: [
+      TECHNOLOGIES.GITHUB_COPILOT,
+      TECHNOLOGIES.GEN_E2_METHODOLOGY,
+      TECHNOLOGIES.AZURE_DEVOPS,
+      TECHNOLOGIES.PYTHON,
+    ],
+    githubUrl: '',
+    liveUrl: '',
+    careerExperience: 'Software Engineer @PALO IT Hong Kong Limited',
+  },
+  {
+    id: 'luxury-whatsapp-integration-poc',
+    title: 'WhatsApp Integration for a Luxury Clienteling App',
+    description:
+      "WhatsApp messaging inside a luxury brand's Flutter clienteling app, built production-ready.",
+    fullDescription: [
+      'For {a major luxury fashion & beauty brand|font-semibold text-primary}, I am the sole delivery engineer on a proof of concept that brings {WhatsApp messaging|font-semibold} into the Flutter app its sales staff use to look after their clients.',
+      "The integration runs on {Meta's WhatsApp Business Cloud API|font-semibold text-primary}, and I am building it inside the app's existing codebase rather than beside it, following the team's own conventions. A proof of concept only has to prove the idea, but we are building it {production-ready|font-semibold}, so that it can be deployed as it is once the idea is proven.",
+      'The proof of concept is still in progress. I will share how it went once it is delivered.',
+    ],
+    lessons: [],
+    achievements: [],
+    images: [],
+    date: 'Nov 2026',
+    domains: [DOMAINS.MOBILE, DOMAINS.BACKEND],
+    technologies: [
+      TECHNOLOGIES.FLUTTER,
+      TECHNOLOGIES.DART,
+      TECHNOLOGIES.WHATSAPP_CLOUD_API,
+      TECHNOLOGIES.AZURE_DEVOPS,
     ],
     githubUrl: '',
     liveUrl: '',

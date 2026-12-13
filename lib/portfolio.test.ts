@@ -120,16 +120,21 @@ describe('visible projects', () => {
 });
 
 describe('portfolioRows', () => {
-  it('leads with the case studies, in pinned order', () => {
+  it('leads with the live products, then the case studies in pinned order', () => {
     const rows = portfolioRows();
-    expect(rows.slice(0, 3).map((r) => r.id)).toEqual([
+    expect(rows.slice(0, 4).map((r) => r.id)).toEqual([
+      'pocket-chiro',
       'digital-signage',
       'oocl-gen-e2-enablement',
       'supply-chain-management',
     ]);
-    expect(rows.map((r) => r.caseStudy)).toEqual(rows.map((_, i) => i < 3));
-    expect(rows).toHaveLength(28);
+    expect(rows.map((r) => r.liveProduct)).toEqual(rows.map((_, i) => i < 1));
+    expect(rows.map((r) => r.caseStudy)).toEqual(
+      rows.map((_, i) => i >= 1 && i < 4)
+    );
+    expect(rows).toHaveLength(33);
     expect(rows.map((r) => r.id)).not.toContain('lnl-ai-powered-delivery');
+    expect(rows.map((r) => r.id)).not.toContain('influencer-marketplace');
   });
 
   it('orders the rest newest first, undated last, ties in data order', () => {
@@ -139,16 +144,23 @@ describe('portfolioRows', () => {
     add({ id: 'january', date: 'Jan 2099' });
     add({ id: 'year-only', date: '2099' });
     const ids = portfolioRows().map((r) => r.id);
-    expect(ids.slice(3, 7)).toEqual([
+    expect(ids.slice(4, 8)).toEqual([
       'newest',
       'odd-month',
       'january',
       'year-only',
     ]);
     expect(ids.at(-1)).toBe('undated');
-    const rest = portfolioRows().slice(3);
+    const rest = portfolioRows().slice(4);
     const years = rest.map((r) => Number(r.year ?? 0));
     expect(years).toEqual([...years].sort((a, b) => b - a));
+  });
+
+  it('keeps the icon on rows whose images are diagrams', () => {
+    expect(row('oocl-duo-harness').image).toBeNull();
+    expect(
+      galleryImages(getProject('oocl-duo-harness') as Project)
+    ).toHaveLength(1);
   });
 
   it('fills a row from the data', () => {
@@ -161,6 +173,7 @@ describe('portfolioRows', () => {
       image: null,
       icon: 'map',
       caseStudy: true,
+      liveProduct: false,
     });
     expect(row('comic-books')).toMatchObject({
       org: 'Own project',
@@ -315,7 +328,7 @@ describe('usedKeywords', () => {
 
 describe('kindCounts', () => {
   it('counts the shown projects per kind', () => {
-    expect(kindCounts()).toEqual({ all: 28, work: 17, personal: 11 });
+    expect(kindCounts()).toEqual({ all: 33, work: 20, personal: 13 });
   });
 });
 
@@ -326,6 +339,7 @@ describe('projectFacts', () => {
       title: project.title,
       line: 'Signage claim',
       caseStudy: true,
+      liveProduct: false,
       org: 'PALO IT Hong Kong Limited',
       role: 'Software Engineer',
       date: 'Oct 2025',
@@ -350,6 +364,7 @@ describe('projectFacts', () => {
     expect(projectFacts(fixture())).toMatchObject({
       line: 'A story.',
       caseStudy: false,
+      liveProduct: false,
       date: null,
       live: null,
       source: null,
@@ -386,12 +401,9 @@ describe('galleryImages', () => {
     expect(galleryImages(fixture({ images }))).toBe(images);
   });
 
-  it.each(['vip-loyalty', 'renewable-energy-trading', 'digital-signage-2'])(
-    'holds back %s',
-    (id) => {
-      expect(galleryImages(fixture({ id, images: [image] }))).toEqual([]);
-    }
-  );
+  it.each(['vip-loyalty', 'digital-signage-2'])('holds back %s', (id) => {
+    expect(galleryImages(fixture({ id, images: [image] }))).toEqual([]);
+  });
 });
 
 describe('pager', () => {
