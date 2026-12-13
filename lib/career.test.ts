@@ -74,10 +74,16 @@ describe('timelineEvents', () => {
   it('writes the dates, with Now for a running role', () => {
     expect(roleAt('PALO IT')).toMatchObject({
       dates: 'Aug 2022 – Now',
+      start: 'Aug 2022',
+      end: null,
+      link: 'https://www.palo-it.com/en/',
       now: true,
     });
     expect(roleAt('Korean Army')).toMatchObject({
       dates: 'Aug 2016 – Jun 2018',
+      start: 'Aug 2016',
+      end: 'Jun 2018',
+      link: null,
       now: false,
     });
   });
@@ -87,7 +93,13 @@ describe('timelineEvents', () => {
       src: '/techstack/palo_it.png',
     });
     expect(roleAt('PALO IT').icon).toBe('work');
-    expect(roleAt('Korean Army')).toMatchObject({ logo: null, icon: 'shield' });
+    expect(roleAt('Korean Army').logo).toMatchObject({
+      src: '/techstack/korea_army_training_center.png',
+    });
+    expect(roleAt('Knowbi').logo).toMatchObject({
+      src: '/techstack/knowbi.png',
+    });
+    expect(roleAt('Dayta AI')).toMatchObject({ logo: null, icon: 'data' });
   });
 
   it("links a role's projects by short title", () => {

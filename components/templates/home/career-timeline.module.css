@@ -38,7 +38,8 @@
   pointer-events: none;
 }
 
-.tline details {
+/* The card itself, a button that opens the role's dialog, takes its clicks back. */
+.tline .ev button {
   pointer-events: auto;
 }
 

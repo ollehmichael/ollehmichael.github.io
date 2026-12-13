@@ -44,3 +44,71 @@
     color: var(--color-accent-ink);
   }
 }
+
+/* Expanding About or the career timeline: what grows reveals its new height, roles already shown glide to their new places, and the sections below slide, instead of jumping. */
+#career {
+  view-transition-name: career;
+}
+#portfolio {
+  view-transition-name: portfolio;
+}
+::view-transition-group(about),
+::view-transition-group(career),
+::view-transition-group(portfolio),
+::view-transition-group(*.role) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(about) {
+  overflow: clip;
+}
+::view-transition-image-pair(career) {
+  overflow: clip;
+}
+
+/* A role's details: the dialog fades and settles into place over a dimmed page, and the page stays still behind it. */
+html:has(dialog.role-dialog[open]) {
+  overflow: hidden;
+}
+dialog.role-dialog {
+  opacity: 0;
+  translate: 0 10px;
+  scale: 0.98;
+  transition:
+    opacity 0.22s ease,
+    translate 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.22s allow-discrete,
+    display 0.22s allow-discrete;
+}
+dialog.role-dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+dialog.role-dialog::backdrop {
+  background: rgb(23 24 27 / 0);
+  transition:
+    background 0.22s ease,
+    overlay 0.22s allow-discrete,
+    display 0.22s allow-discrete;
+}
+dialog.role-dialog[open]::backdrop {
+  background: rgb(23 24 27 / 0.38);
+}
+@starting-style {
+  dialog.role-dialog[open] {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.98;
+  }
+  dialog.role-dialog[open]::backdrop {
+    background: rgb(23 24 27 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.role-dialog,
+  dialog.role-dialog::backdrop {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import { timelineEvents } from '@/lib/career';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import CareerTimeline from './career-timeline';
@@ -13,6 +13,12 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = scrollIntoView;
 });
 
+/** The role cards on screen: each one a button that opens its dialog. */
+const cards = () =>
+  screen
+    .getAllByRole('button')
+    .filter((button) => button.getAttribute('aria-haspopup') === 'dialog');
+
 function list(container: HTMLElement, mode: 'compact' | 'full') {
   const element = container.querySelector<HTMLElement>(`[data-mode="${mode}"]`);
   if (!element) throw new Error(`no ${mode} list`);
@@ -25,11 +31,9 @@ describe('CareerTimeline', () => {
 
     expect(list(container, 'compact')).toBeVisible();
     expect(list(container, 'full')).not.toBeVisible();
-    expect(screen.getAllByRole('group')).toHaveLength(5);
+    expect(cards()).toHaveLength(5);
     expect(
-      within(screen.getAllByRole('group')[0]).getByText('Knowbi', {
-        selector: 'b',
-      })
+      within(cards()[0]).getByText('Knowbi', { selector: 'b' })
     ).toBeInTheDocument();
   });
 
@@ -46,17 +50,19 @@ describe('CareerTimeline', () => {
     expect(TOTAL).toBe(11);
     expect(list(container, 'full')).toBeVisible();
     expect(list(container, 'compact')).not.toBeVisible();
-    expect(screen.getAllByRole('group')).toHaveLength(11);
+    expect(cards()).toHaveLength(11);
     expect(scrollIntoView).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: 'Show fewer' }));
 
     expect(screen.getByRole('button', { name: SHOW_ALL })).toBeInTheDocument();
-    expect(screen.getAllByRole('group')).toHaveLength(5);
-    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({
-      behavior: 'smooth',
-      block: 'start',
-    });
+    expect(cards()).toHaveLength(5);
+    await waitFor(() =>
+      expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    );
     expect(scrollIntoView.mock.contexts[0]).toBe(
       container.querySelector('#career')
     );
@@ -69,8 +75,21 @@ describe('CareerTimeline', () => {
     await user.click(screen.getByRole('button', { name: SHOW_ALL }));
     await user.click(screen.getByRole('button', { name: 'Show fewer' }));
 
-    expect(screen.getAllByRole('group')).toHaveLength(5);
+    expect(cards()).toHaveLength(5);
     expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('opens a role’s details in a dialog when its card is clicked', async () => {
+    const user = userEvent.setup();
+    render(<CareerTimeline />);
+
+    await user.click(cards()[0]);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('open');
+    expect(within(dialog).getByRole('heading')).toHaveTextContent('Knowbi');
+
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(dialog).not.toHaveAttribute('open');
   });
 
   it('heads the spine with a Now badge', () => {
@@ -107,9 +126,7 @@ describe('CareerTimeline', () => {
     rows.forEach((row, index) => {
       const left = index % 2 === 0;
       expect(row).toHaveAttribute('data-side', left ? 'left' : 'right');
-      expect(
-        row.children[left ? 0 : 2].querySelector('details')
-      ).not.toBeNull();
+      expect(row.children[left ? 0 : 2].querySelector('button')).not.toBeNull();
       expect(row.children[left ? 2 : 0]).toBeEmptyDOMElement();
     });
   });

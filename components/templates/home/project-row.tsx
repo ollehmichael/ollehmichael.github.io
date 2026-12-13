@@ -12,8 +12,9 @@ interface ProjectRowProps {
 export default function ProjectRow({ row }: ProjectRowProps) {
   return (
     <Link
+      id={`project-${row.id}`}
       href={`/projects/${row.id}`}
-      className="group hover:bg-hover -mx-3.5 grid grid-cols-[120px_minmax(0,1fr)_auto] gap-5 rounded-xl px-3.5 py-[18px] transition-colors duration-200 max-[961px]:grid-cols-[72px_minmax(0,1fr)] max-[961px]:gap-x-3.5 max-[961px]:gap-y-2"
+      className="group hover:bg-hover target:bg-hover -mx-3.5 grid scroll-mt-28 grid-cols-[120px_minmax(0,1fr)_auto] gap-5 rounded-xl px-3.5 py-[18px] transition-colors duration-200 max-[961px]:grid-cols-[72px_minmax(0,1fr)] max-[961px]:gap-x-3.5 max-[961px]:gap-y-2"
     >
       <span className="border-line bg-track group-hover:border-faint mt-[3px] grid aspect-[16/10] w-[120px] place-items-center self-start overflow-hidden rounded-[10px] border transition-colors duration-200 max-[961px]:w-[72px]">
         {row.nda ? (

@@ -1,3 +1,5 @@
+import KnowbiLogo from '@/public/techstack/knowbi.png';
+import KoreaArmyTrainingCenterLogo from '@/public/techstack/korea_army_training_center.png';
 import PALOITLogo from '@/public/techstack/palo_it.png';
 import { StaticImageData } from 'next/image';
 
@@ -48,7 +50,7 @@ export const CareerTimeline: CareerItem[] = [
     company: 'Knowbi (Self-Employed)',
     companyLink: null,
     highlightLinks: [],
-    logo: null,
+    logo: KnowbiLogo,
     description:
       'One of my closest friends is a chiropractor, and he was telling me about how difficult his patients find it to stay consistent with a given rehab / recovery program, especially when they have to do it on their own time. So we built a mobile app for it, and after a pivot in 2026 it became Knowbi: a daily stretching app where you press one button and get a set of movements made for you that day.',
     projectIds: ['pocket-chiro'],
@@ -168,7 +170,7 @@ export const CareerTimeline: CareerItem[] = [
     company: 'Korean Army Training Center',
     companyLink: null,
     highlightLinks: [],
-    logo: null,
+    logo: KoreaArmyTrainingCenterLogo,
     description:
       'This is when I changed the most as a person. I learned to empathize with the true meaning of several key values of my life - discipline, teamwork, resilience, and most importantly, humility. I learned the importance of clear communication and structured processes.',
     projectIds: [],

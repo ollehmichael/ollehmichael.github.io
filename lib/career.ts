@@ -17,6 +17,11 @@ export interface TimelineRole {
   position: string;
   /** "Aug 2022 – Now", "Aug 2016 – Jun 2018", or a single date when start and end match. */
   dates: string;
+  /** The first and last month as written, "Aug 2022"; end is null while the role runs. */
+  start: string;
+  end: string | null;
+  /** The company's own site, when it has one. */
+  link: string | null;
   now: boolean;
   description: string;
   /** The company logo when the site has one (PALO IT), else null and `icon` is drawn. */
@@ -101,6 +106,9 @@ function toRole(item: CareerItem): TimelineRole {
     short: CAREER_SHORT[company] ?? company,
     position,
     dates: startDate === end ? startDate : `${startDate} – ${end}`,
+    start: startDate,
+    end: endDate,
+    link: item.companyLink,
     now: endDate === null,
     description,
     logo,

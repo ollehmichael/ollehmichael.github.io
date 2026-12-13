@@ -25,6 +25,7 @@ describe('ProjectRow', () => {
 
     const link = screen.getByRole('link', { name: /Demo project/ });
     expect(link).toHaveAttribute('href', '/projects/demo');
+    expect(link).toHaveAttribute('id', 'project-demo');
     for (const text of [row.line, ...row.tags, 'PALO IT', '2025']) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }

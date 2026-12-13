@@ -1,10 +1,11 @@
 'use client';
 
-import type { TimelineEvent, TimelineMode } from '@/lib/career';
+import type { TimelineEvent, TimelineMode, TimelineRole } from '@/lib/career';
+import { transition, transitionName } from '@/lib/viewTransition';
 import { useState } from 'react';
-import { flushSync } from 'react-dom';
 import CareerCard from './career-card';
 import styles from './career-timeline.module.css';
+import RoleDialog from './role-dialog';
 
 const MODES: TimelineMode[] = ['compact', 'full'];
 
@@ -24,22 +25,26 @@ interface CareerTimelineViewProps {
 
 /**
  * The centre-spine career timeline's view: the notable roles by default, every role on demand.
- * Both lists stay mounted, so an opened card is still open after switching back and forth.
+ * Both lists stay mounted; clicking a card opens that role's details in one shared dialog.
  */
 export default function CareerTimelineView({ lists }: CareerTimelineViewProps) {
   const [mode, setMode] = useState<TimelineMode>('compact');
+  const [selected, setSelected] = useState<TimelineRole | null>(null);
   const expanded = mode === 'full';
 
+  // Each role carries the same name in both lists, so a role already shown glides to its new
+  // place while the roles the other list adds or drops fade in or out.
   function toggle() {
     if (!expanded) {
-      setMode('full');
+      void transition(() => setMode('full'));
       return;
     }
-    // The full list has to be gone before the scroll is measured.
-    flushSync(() => setMode('compact'));
-    document
-      .getElementById('career')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Scroll once the full list has gone, so the top of Career is measured where it ends up.
+    void transition(() => setMode('compact')).then(() =>
+      document
+        .getElementById('career')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    );
   }
 
   return (
@@ -55,7 +60,10 @@ export default function CareerTimelineView({ lists }: CareerTimelineViewProps) {
               compact ? `max-[961px]:gap-2.5 ${styles.compact}` : ''
             }`}
           >
-            <div className={`${ROW} ${styles.ev} ${styles.end}`}>
+            <div
+              style={{ viewTransitionName: 'role-now' }}
+              className={`${ROW} ${styles.ev} ${styles.end}`}
+            >
               <div className={SIDE} />
               <div className={`${SPINE} pt-1`}>
                 <span className={`${BADGE} border-accent text-accent`}>
@@ -66,12 +74,24 @@ export default function CareerTimelineView({ lists }: CareerTimelineViewProps) {
             </div>
             {lists[list].map(({ role, side, yearBadge }) => {
               const card = (
-                <CareerCard role={role} side={side} compact={compact} />
+                <CareerCard
+                  role={role}
+                  side={side}
+                  compact={compact}
+                  onOpen={setSelected}
+                />
               );
               return (
                 <div
                   key={`${role.company}-${role.position}`}
                   data-side={side}
+                  style={{
+                    viewTransitionName: transitionName(
+                      'role',
+                      `${role.company} ${role.position}`
+                    ),
+                    viewTransitionClass: 'role',
+                  }}
                   className={`${ROW} ${styles.ev}`}
                 >
                   <div
@@ -111,6 +131,7 @@ export default function CareerTimelineView({ lists }: CareerTimelineViewProps) {
           ? 'Show fewer'
           : `Show full career · ${lists.full.length} roles`}
       </button>
+      <RoleDialog role={selected} onClose={() => setSelected(null)} />
     </div>
   );
 }
