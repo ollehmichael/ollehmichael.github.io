@@ -13,6 +13,7 @@ import BcorpImpactAreas from '@/public/projects/bcorp-impact-areas.png';
 import DataVisualizationPipeline from '@/public/projects/data-visualization-pipeline.png';
 import LuxuryWhatsappFlow from '@/public/projects/luxury-whatsapp-flow.png';
 import VipLoyaltyGrowth from '@/public/projects/vip-loyalty-growth.png';
+import GenE2VscodeExtensionFlow from '@/public/projects/gen-e2-vscode-extension-flow.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -725,7 +726,7 @@ export const WorkProjects: Project[] = [
       '✅ Implemented {MCP server integration|font-semibold} for contextual code generation and project planning',
       '✅ Auto-configures Gen-e2 for GitHub Copilot Chat on first install — {zero setup friction|font-semibold} for new users',
     ],
-    images: [],
+    images: [GenE2VscodeExtensionFlow],
     date: 'Jan 2026',
     domains: [DOMAINS.AI_POWERED, DOMAINS.DEVSECOPS, DOMAINS.WEB],
     technologies: [

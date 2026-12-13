@@ -12,6 +12,11 @@ import MyPortfolioV1Projects from '@/public/projects/my-portfolio-v1-projects.pn
 import MyPortfolioV3Portfolio from '@/public/projects/my-portfolio-v3-portfolio.png';
 import MyPortfolioV2Career from '@/public/projects/my-portfolio-v2-career.png';
 import ProjectHumankindAvatars from '@/public/projects/project-humankind-avatars.png';
+import AiGileRoles from '@/public/projects/ai-gile-roles.png';
+import CoverFinanceOfferings from '@/public/projects/cover-finance-offerings.png';
+import CoverFinanceStack from '@/public/projects/cover-finance-stack.png';
+import MiloV1Brigade from '@/public/projects/milo-v1-brigade.png';
+import MiloV2Architecture from '@/public/projects/milo-v2-architecture.png';
 import { Project } from '.';
 import { DOMAINS, TECHNOLOGIES } from '../constants';
 
@@ -148,7 +153,7 @@ export const PersonalProjects: Project[] = [
       'The core idea: structured context engineering at every layer. Not just code generation — but how requirements are captured, how tasks are broken down, how reviews happen, and how decisions get made. The model handles execution. The human handles orchestration and judgment.',
       'What started as personal experimentation eventually became the foundation for how I approach AI-powered delivery on client projects. The bottleneck was never the model — {it was always how precisely I could articulate what I wanted|font-semibold text-success}.',
     ],
-    images: [],
+    images: [AiGileRoles],
     date: 'Mar 2024',
     domains: [DOMAINS.AI_ML, DOMAINS.AI_POWERED],
     technologies: [
@@ -206,7 +211,7 @@ export const PersonalProjects: Project[] = [
       'My focus was the frontend — architecting the React.js application, integrating {Web3.js|font-semibold} and {Ethers.js|font-semibold} for on-chain interactions, and implementing the Solidity smart contract interfaces that powered the product experience. I contributed to both product design and the tokenomics architecture.',
       'We launched during the height of DeFi summer, building fast in a rapidly evolving ecosystem where the rules were being written in real time.',
     ],
-    images: [],
+    images: [CoverFinanceOfferings, CoverFinanceStack],
     date: 'Dec 2022',
     domains: [DOMAINS.BLOCKCHAIN, DOMAINS.WEB],
     technologies: [
@@ -338,7 +343,7 @@ export const PersonalProjects: Project[] = [
       'The architecture was a {kitchen hierarchy model|font-semibold text-primary}: MILO sat at the top as Chef de Cuisine, delegating every task to specialized Chefs de Partie — dedicated subagents for Apple Calendar, Notion, context engineering, planning, macOS operations, and Git. MILO never executed directly; it orchestrated.',
       'Memory was managed through a {mind palace|font-semibold} — a structured set of markdown files containing preferences, behavioral rules, and project context — backed by GitHub artifacts. It was the foundation for everything that came next.',
     ],
-    images: [],
+    images: [MiloV1Brigade],
     date: 'Apr 2025',
     domains: [DOMAINS.AI_POWERED, DOMAINS.OTHERS],
     technologies: [TECHNOLOGIES.GITHUB_COPILOT],
@@ -366,7 +371,7 @@ export const PersonalProjects: Project[] = [
       'MILO even manages a staff member of its own: {PaloWan|font-semibold text-primary}, a GitHub Copilot CLI harness that MILO briefs one phase at a time and reviews at the end. And because memory is only as good as its hygiene, {hooks|font-semibold} guard it: they refuse memory writes that would duplicate history, keep credentials out of every memory file, and catch my most common shell mistakes before they run.',
       'I talk to it from the terminal, or from my phone through Discord. The JARVIS I always wanted.',
     ],
-    images: [],
+    images: [MiloV2Architecture],
     date: 'Jan 2026',
     domains: [
       DOMAINS.AI_POWERED,

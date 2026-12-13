@@ -121,6 +121,11 @@ const DOMAIN_ICONS: [Domain, IconName][] = [
 
 /** Projects whose images are diagrams or text-heavy captures: their row keeps its icon, since text turns to mush at thumbnail size. */
 const ICON_ROWS = [
+  'ai-gile',
+  'cover-finance',
+  'gen-e2-vscode-extension',
+  'milo-v1',
+  'milo-v2',
   'ai-presales-pipeline',
   'bcorp-certification',
   'data-visualization-dashboard',
